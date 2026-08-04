@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn sử dụng AI local — Đọc file, lấy thông tin &amp; gõ yêu cầu chuẩn</title>
+<style>
+  :root {
+    --green:#2e7d32; --green-bg:#e8f5e9;
+    --red:#c62828; --red-bg:#ffebee;
+    --orange:#e65100; --orange-bg:#fff3e0;
+    --blue:#1565c0; --blue-bg:#e3f2fd;
+    --purple:#6a1b9a; --purple-bg:#f3e5f5;
+    --gray:#37474f; --gray-bg:#eceff1;
+    --line:#e0e0e0;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI", system-ui, Arial, sans-serif; color:#212121; background:#f5f6f8; line-height:1.65; padding:24px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#1b5e20,#2e7d32); color:#fff; border-radius:12px; padding:26px 30px; margin-bottom:22px; }
+  header h1 { font-size:23px; margin-bottom:6px; }
+  header p { opacity:.92; font-size:14px; }
+  .meta { display:flex; gap:10px; margin-top:14px; font-size:13px; flex-wrap:wrap; }
+  .meta span { background:rgba(255,255,255,.15); padding:4px 12px; border-radius:20px; }
+  h2 { font-size:18px; color:#1b5e20; margin:32px 0 12px; padding-left:10px; border-left:4px solid #2e7d32; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f7f1; color:#1b5e20; font-weight:600; }
+  tr:nth-child(even) td { background:#fafbfd; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .b-green { background:var(--green-bg); color:var(--green); }
+  .b-red { background:var(--red-bg); color:var(--red); }
+  .b-orange { background:var(--orange-bg); color:var(--orange); }
+  .b-blue { background:var(--blue-bg); color:var(--blue); }
+  .b-purple { background:var(--purple-bg); color:var(--purple); }
+  .b-gray { background:var(--gray-bg); color:var(--gray); }
+  .formula { background:var(--blue-bg); border:1px solid #90caf9; border-radius:10px; padding:14px 18px; font-size:14px; margin:10px 0; font-weight:600; color:#0d47a1; }
+  .ex { background:#fafafa; border:1px dashed var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; font-size:13.5px; }
+  .ex .good { color:var(--green); font-weight:600; }
+  .ex .bad { color:var(--red); font-weight:600; }
+  .ex pre { white-space:pre-wrap; font-family:inherit; margin-top:4px; }
+  .ok { color:var(--green); font-weight:600; }
+  .warn { color:var(--orange); font-weight:600; }
+  .tips { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .tip { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tip h4 { font-size:14px; color:#1b5e20; margin-bottom:6px; }
+  .tip p, .tip li { font-size:13px; }
+  .tip ul { padding-left:18px; }
+  .tip li { margin-bottom:3px; }
+  .check li { font-size:13.5px; margin-bottom:6px; list-style:none; }
+  .check li::before { content:"✔ "; color:var(--green); font-weight:700; }
+  footer { text-align:center; color:#90a4ae; font-size:12px; margin-top:28px; }
+  .nav { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 20px; font-size:13.5px; margin-bottom:20px; }
+  .nav a { color:#1b5e20; text-decoration:none; margin-right:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Hướng dẫn sử dụng AI local — Đọc file, lấy thông tin &amp; gõ yêu cầu chuẩn</h1>
+  <p>Dành cho người dùng không chuyên kỹ thuật: gõ thế nào để AI đọc đúng file, trả đúng thông tin, gọi đúng skill phòng ban</p>
+  <div class="meta">
+    <span>Dựa trên bài học từ phiên làm việc thực tế</span>
+    <span>Áp dụng cho: đọc PDF/XLSX/DOCX, soạn văn bản hành chính</span>
+  </div>
+</header>
+
+<div class="nav">
+  <a href="#docfile">1. Cách yêu cầu đọc file</a>
+  <a href="#skills">2. Hai skill xử lý file</a>
+  <a href="#laythongtin">3. Cách lấy thông tin</a>
+  <a href="#skill">4. Gọi đúng skill phòng ban</a>
+  <a href="#ycc">5. Yêu cầu rõ ràng</a>
+  <a href="#checklist">6. Checklist trước khi gửi</a>
+
+</div>
+
+<h2 id="docfile">1. Cách yêu cầu AI đọc file</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">AI <b>không đọc được file trực tiếp</b> với mọi loại file — nhưng có cơ chế tự chuyển sang công cụ đọc chuyên dụng. Bạn <b>không cần biết kỹ thuật</b>, chỉ cần gõ theo công thức sau:</p>
+  <div class="formula">"Đọc file [tên file / đính kèm] và [việc cần làm với nội dung]"</div>
+  <table>
+    <tr><th>Thành phần</th><th>Bắt buộc?</th><th>Ví dụ</th></tr>
+    <tr><td>Tên file hoặc đính kèm</td><td><span class="badge b-red">Bắt buộc</span></td><td>"file <i>Chương trình đào tạo BSĐK.pdf</i>"</td></tr>
+    <tr><td>Việc cần làm</td><td><span class="badge b-red">Bắt buộc</span></td><td>"tóm tắt", "trích danh sách", "đối chiếu giữa 2 file"</td></tr>
+    <tr><td>Mục đích / bối cảnh</td><td><span class="badge b-orange">Nên có</span></td><td>"để phân công người hướng dẫn thực hành"</td></tr>
+    <tr><td>Định dạng kết quả</td><td><span class="badge b-gray">Tùy chọn</span></td><td>"ra bảng", "ra file Word", "ra file Excel"</td></tr>
+  </table>
+  <div class="ex"><span class="good">✔ Gõ chuẩn:</span><pre>"Đọc file đính kèm và tóm tắt nội dung chương trình đào tạo, trích ra các chuyên khoa và số tháng thực hành của từng chuyên khoa."</pre></div>
+  <div class="ex"><span class="bad">✘ Gõ mơ hồ:</span><pre>"file này nói gì" — AI phải tự đoán; nếu gửi kèm nhiều file sẽ không biết đọc cái nào.</pre></div>
+  <p class="warn" style="font-size:13.5px; margin-top:8px;">⚠ Gửi file qua <b>nút đính kèm</b>, không dán đường dẫn máy tính. Nếu file lớn (hàng nghìn dòng) mà AI chưa hiển thị hết, nói tiếp: <i>"đọc tiếp phần sau"</i> — AI sẽ đọc phần còn lại.</p>
+</div>
+
+<h2 id="skills">2. Hai skill xử lý file: đọc và tạo/sửa</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">Hệ thống có 2 skill chuyên xử lý file Office. Bạn <b>không cần gõ lệnh riêng</b> — chỉ cần gõ đúng từ khóa, AI tự tải skill phù hợp:</p>
+  <table>
+    <tr><th>Skill</th><th>Làm được gì</th><th>File hỗ trợ</th><th>Gõ từ khóa nào để AI dùng</th></tr>
+    <tr>
+      <td><b>officefile-reader</b></td>
+      <td><b>Đọc</b> nội dung file và chuyển thành dạng văn bản để phân tích, tóm tắt, trích xuất</td>
+      <td>.docx, .xlsx, .pptx, .pdf (kể cả PDF bản scan — dùng OCR)</td>
+      <td>"<i>đọc file</i>", "<i>xem nội dung</i>", "<i>đọc docx/xlsx/pdf</i>", hoặc gửi file kèm theo</td>
+    </tr>
+    <tr>
+      <td><b>officecli</b></td>
+      <td><b>Tạo mới, sửa, kiểm tra</b> file Word/Excel/PowerPoint — soạn văn bản hành chính, điền số liệu, kiểm tra lỗi file</td>
+      <td>.docx, .xlsx, .pptx (không cần cài Office trên máy)</td>
+      <td>"<i>soạn / tạo / sửa file Word (Excel)</i>", "<i>làm quyết định / tờ trình / hợp đồng</i>", "<i>xuất file .docx</i>"</td>
+    </tr>
+  </table>
+  <div class="ex"><span class="good">✔ Đọc file:</span><pre>"đọc file đính kèm và trích danh sách người hướng dẫn" → AI dùng <b>officefile-reader</b></pre></div>
+  <div class="ex"><span class="good">✔ Tạo file:</span><pre>"soạn Quyết định phân công người hướng dẫn thực hành, xuất file Word" → AI dùng <b>officecli</b></pre></div>
+  <p style="font-size:13.5px; margin-top:10px;">Quy tắc đơn giản: cần <b>xem nội dung</b> file → nói "đọc"; cần <b>ra văn bản mới</b> → nói "soạn/tạo". Hai skill bổ trợ nhau: đọc file trước để lấy dữ liệu, rồi soạn văn bản mới từ dữ liệu đó. Nếu yêu cầu thuộc phòng ban (Đào tạo, Vật tư...), AI ưu tiên dùng skill phòng ban rồi mới đến 2 skill này.</p>
+</div>
+
+<h2 id="laythongtin">3. Cách yêu cầu AI lấy thông tin</h2>
+<div class="card">
+  <div class="formula">"Trong file [tên file], tìm thông tin về [chủ đề] và [trình bày thế nào]"</div>
+  <table>
+    <tr><th>Nhu cầu</th><th>Gõ như thế nào</th><th>Kết quả AI trả</th></tr>
+    <tr><td>Tóm tắt nội dung</td><td>"tóm tắt ngắn gọn nội dung chính"</td><td>Danh sách ý chính, không liệt kê dài dòng</td></tr>
+    <tr><td>Trích dữ liệu cụ thể</td><td>"trích danh sách người hướng dẫn kèm số CCHN"</td><td>Bảng các dòng đúng dữ liệu gốc</td></tr>
+    <tr><td>Đối chiếu / so sánh</td><td>"so sánh danh sách cán bộ tháng 7 với danh sách người HD"</td><td>Điểm trùng, điểm thiếu, nhận xét</td></tr>
+    <tr><td>Tính toán đơn giản</td><td>"đếm bao nhiêu bác sĩ, bao nhiêu điều dưỡng"</td><td>Số liệu theo tiêu chí bạn nêu</td></tr>
+    <tr><td>Hỏi đáp nội dung</td><td>"theo chương trình này, thời gian thực hành hồi sức cấp cứu là bao lâu?"</td><td>Trả lời trực tiếp kèm nguồn</td></tr>
+  </table>
+  <div class="ex"><span class="good">✔ Ví dụ chuẩn:</span><pre>"Trong file danh sách cán bộ tháng 7, lọc ra những người thuộc khoa Nội có chức danh bác sĩ chuyên khoa II, lập thành bảng gồm: họ tên, tuổi, chức vụ."</pre></div>
+  <div class="ex"><span class="bad">✘ Quá chung chung:</span><pre>"tổng hợp giúp tôi file này" — AI không biết tổng hợp theo tiêu chí nào, kết quả có thể không đúng thứ bạn cần.</pre></div>
+</div>
+
+<h2 id="skill">4. Gọi đúng skill phòng ban bằng slash command</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">Cách chính xác nhất: gõ <b>slash command</b> — gõ ký tự <b>/</b> trong khung chat, danh sách lệnh hiện ra, chọn lệnh của phòng ban mình cần rồi gõ tiếp yêu cầu phía sau:</p>
+  <table>
+    <tr><th>Phòng ban</th><th>Slash command</th><th>Ví dụ gõ sau lệnh</th></tr>
+    <tr><td>Hành chính quản trị</td><td><code>/phong-hcqt</code></td><td>"soạn phiếu điều động xe"</td></tr>
+    <tr><td>Điều dưỡng</td><td><code>/phong-dieu-duong</code></td><td>"kế hoạch thi tay nghề"</td></tr>
+    <tr><td>Quản lý chất lượng</td><td><code>/phong-qlcl</code></td><td>"báo cáo sự cố y khoa"</td></tr>
+    <tr><td>Công nghệ thông tin</td><td><code>/phong-cntt</code></td><td>"yêu cầu báo giá máy tính"</td></tr>
+    <tr><td>Kế toán dự án</td><td><code>/phong-ktda</code></td><td>"dự thảo hợp đồng dịch vụ"</td></tr>
+    <tr><td>Vật tư - TBYT</td><td><code>/phong-vattu</code></td><td>"tờ trình KHLCNT gói hóa chất xét nghiệm"</td></tr>
+    <tr><td>Tổ chức cán bộ</td><td><code>/phong-tccb</code></td><td>"thông báo nghỉ hưu"</td></tr>
+    <tr><td>Đào tạo</td><td><code>/phong-dao-tao</code></td><td>"QĐ phân công người hướng dẫn thực hành"</td></tr>
+    <tr><td>NCKH &amp; HTQT</td><td><code>/phong-nckh-htqt</code></td><td>"đăng ký đề tài cấp cơ sở"</td></tr>
+  </table>
+  <div class="ex"><span class="good">✔ Gõ chuẩn:</span><pre>"<b>/phong-cntt</b> soạn yêu cầu báo giá 5 máy tính để bàn, gửi 3 nhà cung cấp"</pre></div>
+  <div class="ex"><span class="bad">✘ Không dùng lệnh:</span><pre>"làm giúp tôi cái yêu cầu báo giá" — AI phải đoán phòng CNTT, có thể nhầm sang HCQT hoặc Vật tư.</pre></div>
+  <p style="font-size:13.5px; margin-top:10px;">Mẹo: không nhớ lệnh của phòng nào thì gõ <b>/</b> rồi gõ chữ đầu tên phòng (vd: <i>/phong-d</i>) — danh sách tự lọc. Nếu quên dùng lệnh, vẫn có thể nêu <b>tên phòng ban hoặc loại văn bản</b> trong câu để AI tự chọn đúng skill, nhưng kém chắc chắn hơn.</p>
+</div>
+
+<h2 id="ycc">5. Yêu cầu rõ ràng — công thức 5 thành phần</h2>
+<div class="card">
+  <div class="formula">[Phòng ban] + [Loại văn bản / việc cần làm] + [Nội dung chính] + [Đối tượng / thông tin cụ thể] + [Định dạng đầu ra]</div>
+  <table>
+    <tr><th>#</th><th>Thành phần</th><th>Hỏi bản thân</th><th>Ví dụ trả lời</th></tr>
+    <tr><td>1</td><td>Phòng ban</td><td>Việc này thuộc phòng nào?</td><td>Phòng Đào tạo</td></tr>
+    <tr><td>2</td><td>Việc cần làm</td><td>Tôi cần văn bản gì?</td><td>Quyết định phân công người hướng dẫn</td></tr>
+    <tr><td>3</td><td>Nội dung chính</td><td>Văn bản nói về ai, việc gì?</td><td>1 người hướng dẫn, 5 BSĐK mới tốt nghiệp</td></tr>
+    <tr><td>4</td><td>Thông tin cụ thể</td><td>Có tên, số liệu, ngày tháng nào cần điền?</td><td>Tên người HD, số hợp đồng thực hành</td></tr>
+    <tr><td>5</td><td>Định dạng đầu ra</td><td>Tôi cần file gì?</td><td>File Word .docx đúng thể thức</td></tr>
+  </table>
+  <div class="ex"><span class="good">✔ Yêu cầu đầy đủ (mẫu tham khảo):</span><pre>"Phòng Đào tạo soạn Quyết định phân công người hướng dẫn thực hành khám bệnh, chữa bệnh theo NĐ 96/2023: 1 người hướng dẫn là BSCKII Nguyễn Văn An (khoa Nội), hướng dẫn 5 BSĐK mới tốt nghiệp trong 12 tháng. Xuất file Word đúng thể thức hành chính, để trống số và ngày ký cho tôi điền."</pre></div>
+  <div class="ex"><span class="bad">✘ Thiếu 2 thành phần trở lên:</span><pre>"làm giúp tôi cái quyết định" — AI phải đoán: phòng nào? ai? bao nhiêu người? làm theo mẫu nào? Ra văn bản sai phòng ban hoặc sai thông tin.</pre></div>
+</div>
+
+<h2 id="checklist">6. Checklist nhanh trước khi gửi</h2>
+<div class="card check">
+  <ul>
+    <li>Đã gửi đúng file cần xử lý (qua nút đính kèm)? Nếu có nhiều file, hãy nói rõ xử lý file nào trước.</li>
+    <li>Đã nêu <b>tên phòng ban</b> hoặc loại văn bản (tờ trình, QĐ, hợp đồng, biên bản...)?</li>
+    <li>Đã nêu <b>việc cần làm</b> (đọc/tóm tắt/trích/soạn/cập nhật)?</li>
+    <li>Đã cung cấp <b>thông tin cụ thể</b> (tên người, số liệu, ngày tháng, mã hồ sơ) hoặc nói "để trống để tôi điền"?</li>
+    <li>Đã nêu <b>định dạng kết quả</b> mong muốn (Word/Excel/tóm tắt trong chat)?</li>
+    <li>Nếu là văn bản pháp lý: đã nói theo <b>quy định nào</b> (NĐ 96/2023, NĐ 289/2024...)?</li>
+  </ul>
+</div>
+
+<footer>Hướng dẫn sinh từ bài học phiên làm việc thực tế — dành cho người dùng cuối, không yêu cầu kiến thức kỹ thuật</footer>
+</div>
+</body>
+</html>

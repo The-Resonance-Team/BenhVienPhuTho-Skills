@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookbook — Sổ công thức dùng AI soạn thảo &amp; xử lý file</title>
+<style>
+  :root {
+    --green:#2e7d32; --green-bg:#e8f5e9;
+    --red:#c62828; --red-bg:#ffebee;
+    --orange:#e65100; --orange-bg:#fff3e0;
+    --blue:#1565c0; --blue-bg:#e3f2fd;
+    --purple:#6a1b9a; --purple-bg:#f3e5f5;
+    --gray:#37474f; --gray-bg:#eceff1;
+    --line:#e0e0e0;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI", system-ui, Arial, sans-serif; color:#212121; background:#f5f6f8; line-height:1.65; padding:24px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#1b5e20,#2e7d32); color:#fff; border-radius:12px; padding:26px 30px; margin-bottom:22px; }
+  header h1 { font-size:23px; margin-bottom:6px; }
+  header p { opacity:.92; font-size:14px; }
+  .meta { display:flex; gap:10px; margin-top:14px; font-size:13px; flex-wrap:wrap; }
+  .meta span { background:rgba(255,255,255,.15); padding:4px 12px; border-radius:20px; }
+  h2 { font-size:18px; color:#1b5e20; margin:32px 0 12px; padding-left:10px; border-left:4px solid #2e7d32; }
+  h3 { font-size:15px; color:#2e7d32; margin:20px 0 8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f7f1; color:#1b5e20; font-weight:600; }
+  tr:nth-child(even) td { background:#fafbfd; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .b-green { background:var(--green-bg); color:var(--green); }
+  .b-red { background:var(--red-bg); color:var(--red); }
+  .b-orange { background:var(--orange-bg); color:var(--orange); }
+  .b-blue { background:var(--blue-bg); color:var(--blue); }
+  .b-purple { background:var(--purple-bg); color:var(--purple); }
+  .b-gray { background:var(--gray-bg); color:var(--gray); }
+  .formula { background:var(--blue-bg); border:1px solid #90caf9; border-radius:10px; padding:14px 18px; font-size:14px; margin:10px 0; font-weight:600; color:#0d47a1; }
+  .ex { background:#fafafa; border:1px dashed var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; font-size:13.5px; }
+  .ex .good { color:var(--green); font-weight:600; }
+  .ex .bad { color:var(--red); font-weight:600; }
+  .ex pre { white-space:pre-wrap; font-family:inherit; margin-top:4px; }
+  .ok { color:var(--green); font-weight:600; }
+  .warn { color:var(--orange); font-weight:600; }
+  .tips { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .tip { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .tip h4 { font-size:14px; color:#1b5e20; margin-bottom:6px; }
+  .tip p, .tip li { font-size:13px; }
+  .tip ul { padding-left:18px; }
+  .tip li { margin-bottom:3px; }
+  .check li { font-size:13.5px; margin-bottom:6px; list-style:none; }
+  .check li::before { content:"✔ "; color:var(--green); font-weight:700; }
+  footer { text-align:center; color:#90a4ae; font-size:12px; margin-top:28px; }
+  .nav { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 20px; font-size:13.5px; margin-bottom:20px; }
+  .nav a { color:#1b5e20; text-decoration:none; margin-right:16px; }
+  ol.steps { padding-left:20px; font-size:13.5px; }
+  ol.steps li { margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Cookbook — Sổ công thức dùng AI soạn thảo &amp; xử lý file</h1>
+  <p>Bộ công thức copy-paste: muốn gì, gõ đúng câu này — AI làm phần còn lại</p>
+  <div class="meta">
+    <span>Kèm file: huong-dan-su-dung-ai.html</span>
+    <span>Áp dụng cho: đọc PDF/XLSX/DOCX, lấy thông tin, soạn văn bản hành chính</span>
+  </div>
+</header>
+
+<div class="nav">
+  <a href="#setup">1. Setup &amp; bắt đầu</a>
+  <a href="#hieu">2. Hiểu cách AI xử lý file</a>
+  <a href="#khampha">3. Khám phá skill phòng ban</a>
+  <a href="#docfile">4. Quick Start: Đọc file</a>
+  <a href="#laythongtin">5. Quick Start: Lấy thông tin</a>
+  <a href="#soanvanban">6. Quick Start: Soạn văn bản</a>
+  <a href="#troubleshoot">7. Troubleshooting</a>
+  <a href="#thuchanh">8. Thực hành tiếp</a>
+</div>
+
+<h2 id="setup">1. Setup &amp; bắt đầu</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">Không cần cài đặt gì trên máy. Chỉ cần làm 3 bước một lần:</p>
+  <ol class="steps">
+    <li><b>Mở cửa sổ chat AI</b> (trên trang làm việc của bệnh viện hoặc ứng dụng đã được cấp).</li>
+    <li><b>Chuẩn bị file</b>: để sẵn file cần xử lý (PDF, Excel, Word) ở nơi dễ tìm trên máy.</li>
+    <li><b>Kiểm tra nút đính kèm</b>: gửi file qua nút đính kèm trong khung chat, <b>không dán đường dẫn</b> máy tính.</li>
+  </ol>
+  <p class="warn" style="font-size:13.5px; margin-top:8px;">⚠ Công việc thuộc phòng ban nào (Đào tạo, Vật tư, CNTT...) thì gõ thêm lệnh của phòng đó — xem mục 3.</p>
+</div>
+
+<h2 id="hieu">2. Hiểu cách AI xử lý file</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">Hệ thống có 2 skill chuyên xử lý file Office. Bạn <b>không cần gõ lệnh riêng</b> — chỉ cần gõ đúng từ khóa, AI tự tải skill phù hợp:</p>
+  <table>
+    <tr><th>Skill</th><th>Làm được gì</th><th>File hỗ trợ</th><th>Gõ từ khóa nào để AI dùng</th></tr>
+    <tr><td>officefile-reader</td><td>Đọc nội dung file và chuyển thành dạng văn bản để phân tích, tóm tắt, trích xuất</td><td>.docx, .xlsx, .pptx, .pdf (kể cả PDF bản scan — dùng OCR)</td><td>"đọc file", "xem nội dung", "đọc docx/xlsx/pdf", hoặc gửi file kèm theo</td></tr>
+    <tr><td>officecli</td><td>Tạo mới, sửa, kiểm tra file Word/Excel/PowerPoint — soạn văn bản hành chính, điền số liệu, kiểm tra lỗi file</td><td>.docx, .xlsx, .pptx (không cần cài Office trên máy)</td><td>"soạn / tạo / sửa file Word (Excel)", "làm quyết định / tờ trình / hợp đồng", "xuất file .docx"</td></tr>
+  </table>
+  <div class="ex"><span class="good">✅ Đọc file:</span><pre>"đọc file đính kèm và trích danh sách người hướng dẫn" → AI dùng officefile-reader</pre></div>
+  <div class="ex"><span class="good">✅ Tạo file:</span><pre>"soạn Quyết định phân công người hướng dẫn thực hành, xuất file Word" → AI dùng officecli</pre></div>
+  <p style="font-size:13.5px; margin-top:8px;"><b>Quy tắc đơn giản:</b></p>
+  <ul style="padding-left:18px; font-size:13.5px; margin-bottom:8px;">
+    <li>Cần xem nội dung file → nói "đọc".</li>
+    <li>Cần ra văn bản mới → nói "soạn/tạo".</li>
+  </ul>
+  <p style="font-size:13.5px;">Hai skill bổ trợ nhau: đọc file trước để lấy dữ liệu, rồi soạn văn bản mới từ dữ liệu đó. Nếu yêu cầu thuộc phòng ban (Đào tạo, Vật tư...), AI ưu tiên dùng skill phòng ban rồi mới đến 2 skill này.</p>
+</div>
+
+<h2 id="khampha">3. Khám phá skill phòng ban</h2>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:10px;">Cách chính xác nhất: gõ ký tự <b>/</b> trong khung chat, danh sách lệnh hiện ra, chọn lệnh của phòng ban mình cần rồi gõ tiếp yêu cầu phía sau:</p>
+  <table>
+    <tr><th>Phòng ban</th><th>Slash command</th><th>Ví dụ gõ sau lệnh</th></tr>
+    <tr><td>Hành chính quản trị</td><td><code>/phong-hcqt</code></td><td>"soạn phiếu điều động xe"</td></tr>
+    <tr><td>Điều dưỡng</td><td><code>/phong-dieu-duong</code></td><td>"kế hoạch thi tay nghề"</td></tr>
+    <tr><td>Quản lý chất lượng</td><td><code>/phong-qlcl</code></td><td>"báo cáo sự cố y khoa"</td></tr>
+    <tr><td>Công nghệ thông tin</td><td><code>/phong-cntt</code></td><td>"yêu cầu báo giá máy tính"</td></tr>
+    <tr><td>Kế toán dự án</td><td><code>/phong-ktda</code></td><td>"dự thảo hợp đồng dịch vụ"</td></tr>
+    <tr><td>Vật tư - TBYT</td><td><code>/phong-vattu</code></td><td>"tờ trình KHLCNT gói hóa chất xét nghiệm"</td></tr>
+    <tr><td>Tổ chức cán bộ</td><td><code>/phong-tccb</code></td><td>"thông báo nghỉ hưu"</td></tr>
+    <tr><td>Đào tạo</td><td><code>/phong-dao-tao</code></td><td>"QĐ phân công người hướng dẫn thực hành"</td></tr>
+    <tr><td>NCKH &amp; HTQT</td><td><code>/phong-nckh-htqt</code></td><td>"đăng ký đề tài cấp cơ sở"</td></tr>
+  </table>
+  <p style="font-size:13.5px; margin-top:10px;">Mẹo: không nhớ lệnh của phòng nào thì gõ <b>/</b> rồi gõ chữ đầu tên phòng (vd: <i>/phong-d</i>) — danh sách tự lọc.</p>
+</div>
+
+<h2 id="docfile">4. Quick Start: Đọc file</h2>
+
+<div class="card">
+  <h3>4.1. Tóm tắt nội dung một file</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn (1 dòng):</span><pre>"đọc file đính kèm và tóm tắt ngắn gọn nội dung chính"</pre></div>
+  <div class="ex"><span class="good">✔ Gõ chi tiết (khi cần kết quả theo yêu cầu):</span><pre>"Đọc file Chương trình đào tạo BSĐK.pdf và tóm tắt nội dung chương trình đào tạo, trích ra các chuyên khoa và số tháng thực hành của từng chuyên khoa, ra bảng cho tôi xem."</pre></div>
+  <p style="font-size:13.5px;"><span class="warn">⚠ File lớn (hàng nghìn dòng)</span> mà AI chưa hiển thị hết → nói tiếp: <i>"đọc tiếp phần sau"</i>.</p>
+</div>
+
+<div class="card">
+  <h3>4.2. Trích danh sách từ file</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn:</span><pre>"trích danh sách người hướng dẫn kèm số CCHN từ file đính kèm"</pre></div>
+  <div class="ex"><span class="good">✔ Gõ chi tiết:</span><pre>"Trong file danh sách cán bộ, lọc ra những người thuộc khoa Nội có chức danh bác sĩ chuyên khoa II, lập thành bảng gồm: họ tên, tuổi, chức vụ."</pre></div>
+  <p style="font-size:13.5px;">Hỗ trợ mọi định dạng: Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF (kể cả bản scan).</p>
+</div>
+
+<div class="card">
+  <h3>4.3. Đối chiếu giữa 2 file</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn:</span><pre>"so sánh 2 file đính kèm xem ai trùng, ai thiếu"</pre></div>
+  <div class="ex"><span class="good">✔ Gõ chi tiết:</span><pre>"So sánh danh sách cán bộ tháng 7 với danh sách người hướng dẫn thực hành, cho tôi điểm trùng, điểm thiếu và nhận xét."</pre></div>
+  <p style="font-size:13.5px;">Gửi kèm <b>cả 2 file</b> qua nút đính kèm trong cùng một tin nhắn.</p>
+</div>
+
+<h2 id="laythongtin">5. Quick Start: Lấy thông tin</h2>
+
+<div class="card">
+  <h3>5.1. Hỏi đáp nội dung</h3>
+  <div class="ex"><span class="good">✔ Gõ:</span><pre>"theo chương trình này, thời gian thực hành hồi sức cấp cứu là bao lâu?"</pre></div>
+  <p style="font-size:13.5px;">AI trả lời trực tiếp kèm nguồn — dòng nào trong file nói điều đó.</p>
+</div>
+
+<div class="card">
+  <h3>5.2. Đếm / tính toán</h3>
+  <div class="ex"><span class="good">✔ Gõ:</span><pre>"đếm trong file đính kèm bao nhiêu bác sĩ, bao nhiêu điều dưỡng"</pre></div>
+</div>
+
+<div class="card">
+  <h3>5.3. Lọc theo tiêu chí</h3>
+  <div class="ex"><span class="good">✔ Gõ:</span><pre>"Trong file danh sách cán bộ, lọc ra những người có chức danh bác sĩ chuyên khoa II thuộc khoa Nội, lập thành bảng."</pre></div>
+  <p style="font-size:13.5px;">Nêu rõ: <b>file nào</b>, <b>tiêu chí lọc</b>, <b>trình bày thế nào</b> (bảng, cột gì).</p>
+</div>
+
+<h2 id="soanvanban">6. Quick Start: Soạn văn bản hành chính</h2>
+
+<div class="card">
+  <h3>6.1. Quyết định phân công người hướng dẫn thực hành</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn (kèm lệnh phòng):</span><pre>"/phong-dao-tao soạn QĐ phân công người hướng dẫn thực hành"</pre></div>
+  <div class="ex"><span class="good">✔ Gõ chi tiết (công thức 5 thành phần):</span><pre>"Phòng Đào tạo soạn Quyết định phân công người hướng dẫn thực hành khám bệnh, chữa bệnh theo NĐ 96/2023: 1 người hướng dẫn là BSCKII Nguyễn Văn An (khoa Nội), hướng dẫn 5 BSĐK mới tốt nghiệp trong 12 tháng. Xuất file Word đúng thể thức hành chính, để trống số và ngày ký cho tôi điền."</pre></div>
+</div>
+
+<div class="card">
+  <h3>6.2. Yêu cầu báo giá thiết bị CNTT</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn:</span><pre>"/phong-cntt soạn yêu cầu báo giá 5 máy tính để bàn, gửi 3 nhà cung cấp"</pre></div>
+  <div class="ex"><span class="good">✔ Gõ chi tiết:</span><pre>"Phòng CNTT soạn Yêu cầu báo giá 5 máy tính để bàn (cấu hình cơ bản văn phòng), gửi 3 nhà cung cấp. Kèm bảng chi tiết kỹ thuật tối thiểu, hạn chào giá 5 ngày. Xuất file Word."</pre></div>
+</div>
+
+<div class="card">
+  <h3>6.3. Tờ trình KHLCNT (Vật tư)</h3>
+  <div class="ex"><span class="good">✔ Gõ ngắn:</span><pre>"/phong-vattu tờ trình KHLCNT gói hóa chất xét nghiệm"</pre></div>
+  <p style="font-size:13.5px;">Bổ sung khi cần: số lượng, chủng loại, dự toán, nguồn vốn, quy định áp dụng (NĐ 289/2024...).</p>
+</div>
+
+<div class="card">
+  <h3>6.4. Công thức vàng cho mọi loại văn bản</h3>
+  <div class="formula">[Phòng ban] + [Loại văn bản / việc cần làm] + [Nội dung chính] + [Đối tượng / thông tin cụ thể] + [Định dạng đầu ra]</div>
+  <div class="ex"><span class="bad">✘ Thiếu 2 thành phần trở lên:</span><pre>"làm giúp tôi cái quyết định" — AI phải đoán: phòng nào? ai? bao nhiêu người? làm theo mẫu nào? Ra văn bản sai phòng ban hoặc sai thông tin.</pre></div>
+</div>
+
+<h2 id="troubleshoot">7. Troubleshooting — Lỗi thường gặp và cách gỡ</h2>
+<div class="card">
+  <table>
+    <tr><th>Tình huống</th><th>Nguyên nhân</th><th>Cách gõ lại</th></tr>
+    <tr><td>AI trả lời chung chung, không đúng file</td><td>Không nói tên file hoặc không đính kèm</td><td>"Đọc file <i>tên file</i> và <i>việc cần làm</i>"</td></tr>
+    <tr><td>AI đọc thiếu nội dung file lớn</td><td>File hàng nghìn dòng, chưa đọc hết</td><td>Nói tiếp: "đọc tiếp phần sau"</td></tr>
+    <tr><td>Ra văn bản sai loại hoặc sai phòng ban</td><td>Không nêu tên phòng / loại văn bản</td><td>Gõ <b>/</b> chọn lệnh phòng ban, hoặc nêu tên phòng + loại văn bản</td></tr>
+    <tr><td>Ra văn bản sai thông tin (tên, số liệu)</td><td>Thiếu thông tin cụ thể</td><td>Cung cấp tên người, số liệu, ngày tháng; hoặc "để trống để tôi điền"</td></tr>
+    <tr><td>Không biết bắt đầu từ đâu</td><td>Chưa hình dung việc cần làm</td><td>Dùng công thức 5 thành phần (mục 6.4), điền từng phần</td></tr>
+    <tr><td>Cần số, ngày ký chính thức</td><td>Văn bản pháp lý</td><td>Nói rõ: "để trống số và ngày ký cho tôi điền"</td></tr>
+    <tr><td>File scan không đọc được chữ</td><td>PDF bản scan cần OCR</td><td>Nói rõ: "file là bản scan, dùng OCR đọc giúp tôi"</td></tr>
+    <tr><td>AI lặp lại cùng một câu trả lời hoặc quay vòng qua các bước giống nhau</td><td>Yêu cầu quá phức tạp hoặc AI bị kẹt trong ngữ cảnh cũ</td><td><b>Bắt đầu session mới</b>: mở cửa sổ chat mới, gõ lại yêu cầu ngắn gọn hơn. Nếu vẫn lặp, chia nhỏ yêu cầu thành nhiều bước riêng biệt.</td></tr>
+  </table>
+</div>
+
+<h2 id="thuchanh">8. Thực hành tiếp</h2>
+<div class="card check">
+  <p style="font-size:14px; margin-bottom:10px;">5 bài tập tăng dần — làm xong là quen:</p>
+  <ul>
+    <li>Gửi 1 file bất kỳ, gõ: "đọc file và tóm tắt ngắn gọn nội dung chính".</li>
+    <li>Trích 1 danh sách từ file Excel thành bảng (mục 5.3).</li>
+    <li>Soạn 1 yêu cầu báo giá bằng <code>/phong-cntt</code> (mục 6.2).</li>
+    <li>Đối chiếu 2 file danh sách, tìm người trùng/thiếu (mục 4.3).</li>
+    <li>Soạn 1 quyết định đầy đủ theo công thức 5 thành phần (mục 6.4), để trống số và ngày ký.</li>
+  </ul>
+</div>
+<div class="card">
+  <p style="font-size:14px;">Cần lý thuyết đầy đủ hơn? Đọc file hướng dẫn gốc: <b>huong-dan-su-dung-ai.html</b> — bản đầy đủ có giải thích từng thành phần và ví dụ đối chiếu.</p>
+</div>
+
+<footer>Cookbook sinh từ bài học phiên làm việc thực tế — dành cho người dùng cuối, không yêu cầu kiến thức kỹ thuật</footer>
+</div>
+</body>
+</html>

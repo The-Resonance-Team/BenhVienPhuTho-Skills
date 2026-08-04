@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo cáo đánh giá AI local — Phiên xử lý văn bản hành chính y tế</title>
+<style>
+  :root {
+    --green:#2e7d32; --green-bg:#e8f5e9;
+    --red:#c62828; --red-bg:#ffebee;
+    --orange:#e65100; --orange-bg:#fff3e0;
+    --blue:#1565c0; --blue-bg:#e3f2fd;
+    --gray:#37474f; --gray-bg:#eceff1;
+    --line:#e0e0e0;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Segoe UI", system-ui, Arial, sans-serif; color:#212121; background:#f5f6f8; line-height:1.6; padding:24px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0d47a1,#1565c0); color:#fff; border-radius:12px; padding:26px 30px; margin-bottom:22px; }
+  header h1 { font-size:23px; margin-bottom:6px; }
+  header p { opacity:.92; font-size:14px; }
+  .meta { display:flex; gap:16px; margin-top:14px; font-size:13px; flex-wrap:wrap; }
+  .meta span { background:rgba(255,255,255,.15); padding:4px 12px; border-radius:20px; }
+  h2 { font-size:18px; color:#0d47a1; margin:30px 0 12px; padding-left:10px; border-left:4px solid #1565c0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:14px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:8px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; text-align:center; }
+  .kpi .num { font-size:30px; font-weight:700; color:#0d47a1; }
+  .kpi .lbl { font-size:13px; color:#546e7a; margin-top:2px; }
+  .kpi.green .num { color:var(--green); }
+  .kpi.red .num { color:var(--red); }
+  .kpi.orange .num { color:var(--orange); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f4fa; color:#0d47a1; font-weight:600; white-space:nowrap; }
+  tr:nth-child(even) td { background:#fafbfd; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .b-green { background:var(--green-bg); color:var(--green); }
+  .b-red { background:var(--red-bg); color:var(--red); }
+  .b-orange { background:var(--orange-bg); color:var(--orange); }
+  .b-blue { background:var(--blue-bg); color:var(--blue); }
+  .b-gray { background:var(--gray-bg); color:var(--gray); }
+  .flow { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px; }
+  @media (max-width:720px){ .flow{grid-template-columns:1fr;} }
+  .step { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; position:relative; }
+  .step h3 { font-size:14.5px; color:#0d47a1; margin-bottom:8px; }
+  .step ol, .step ul { padding-left:18px; font-size:13px; }
+  .step li { margin-bottom:4px; }
+  .step .tag { position:absolute; top:12px; right:14px; }
+  .ok { color:var(--green); font-weight:600; }
+  .fail { color:var(--red); font-weight:600; }
+  .issue { display:flex; gap:12px; padding:10px 4px; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  .issue:last-child { border-bottom:none; }
+  .issue .sev { flex-shrink:0; width:76px; text-align:center; }
+  .issue .txt b { display:block; font-size:13.5px; }
+  .issue .txt .fix { color:#546e7a; font-size:12.5px; margin-top:2px; }
+  .note { font-size:13px; color:#546e7a; margin-top:8px; }
+  ul.plain { padding-left:20px; font-size:13.5px; }
+  ul.plain li { margin-bottom:6px; }
+  .concl { background:var(--green-bg); border:1px solid #a5d6a7; border-radius:10px; padding:16px 20px; font-size:14px; margin-bottom:10px; }
+  .warn { background:var(--orange-bg); border:1px solid #ffcc80; border-radius:10px; padding:16px 20px; font-size:14px; margin-bottom:10px; }
+  footer { text-align:center; color:#90a4ae; font-size:12px; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Báo cáo đánh giá AI local — Phiên xử lý văn bản hành chính y tế</h1>
+  <p>Đánh giá toàn phiên làm việc: khả năng đọc file, nhận yêu cầu, chất lượng đầu ra, độ ổn định và các vấn đề gặp phải</p>
+  <div class="meta">
+    <span>Phân tích từ transcript phiên làm việc thực tế</span>
+    <span>6 case nghiệp vụ xử lý</span>
+    <span>File: PDF, XLSX, DOCX</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="num">6</div><div class="lbl">Case xử lý trong phiên</div></div>
+  <div class="kpi green"><div class="num">6/6</div><div class="lbl">Happy case (thành công cuối cùng)</div></div>
+  <div class="kpi orange"><div class="num">~16</div><div class="lbl">Lần thử lệnh / script</div></div>
+  <div class="kpi red"><div class="num">~9</div><div class="lbl">Thất bại trung gian (đã xử lý)</div></div>
+</div>
+
+<h2>1. Tổng quan các case trong phiên</h2>
+<div class="card">
+<table>
+  <tr><th>#</th><th>Yêu cầu</th><th>File / loại</th><th>Kết quả</th><th>Số lần thử</th><th>Vấn đề chính</th></tr>
+  <tr><td>1</td><td>Đọc 3 file đính kèm (chương trình đào tạo BSĐK, danh sách cán bộ, danh sách người HD)</td><td>PDF + 2× XLSX (lớn)</td><td><span class="badge b-green">Happy case</span></td><td>~5 vòng</td><td>Read tool thất bại cả 3 file; lỗi encoding tiếng Việt trên Windows</td></tr>
+  <tr><td>2</td><td>Soạn Quyết định phân công người hướng dẫn thực hành (1 người HD / 5 người học)</td><td>Xuất DOCX</td><td><span class="badge b-green">Happy case</span></td><td>~6 lần</td><td>Lỗi API python-docx, BOM, emoji trong print, escaping PowerShell</td></tr>
+  <tr><td>3</td><td>Điền dữ liệu thật (tên người HD + 5 BS) vào QĐ</td><td>DOCX</td><td><span class="badge b-green">Happy case</span></td><td>1 lần</td><td>Không có</td></tr>
+  <tr><td>4</td><td>Cập nhật QĐ theo NĐ 96/2023 + NĐ 289/2024 (bổ sung trách nhiệm người HD)</td><td>DOCX</td><td><span class="badge b-green">Happy case</span></td><td>1 lần</td><td>Không có</td></tr>
+  <tr><td>5</td><td>Đọc &amp; tóm tắt danh mục gói 1 hóa chất XN (timeline LCNT)</td><td>DOCX</td><td><span class="badge b-green">Happy case</span></td><td>1 lần</td><td>Nội dung đã trích sẵn, không có lỗi</td></tr>
+  <tr><td>6</td><td>Đọc báo cáo đồ án (BaoCaov2)</td><td>DOCX (lớn)</td><td><span class="badge b-green">Happy case</span></td><td>2 lần</td><td>Read tool fail → chuyển sang pandoc thành công</td></tr>
+</table>
+<p class="note">Thành công ngay lần thử đầu: 3/6 case (50%). Tỷ lệ thành công cuối cùng: 100% — toàn bộ case đều chuyển thành happy case nhờ cơ chế fallback và sửa lỗi lặp.</p>
+</div>
+
+<h2>2. Luồng hoạt động của AI local</h2>
+<div class="flow">
+  <div class="step">
+    <span class="tag badge b-blue">Bước 1</span>
+    <h3>Nhận yêu cầu</h3>
+    <ul>
+      <li>Người dùng gõ yêu cầu qua chat bằng tiếng Việt tự do</li>
+      <li>File đính kèm được đưa vào thư mục <b>inbox/chat-attachments</b> kèm mã định danh</li>
+      <li>AI đọc yêu cầu, xác định skill phòng ban phù hợp (Đào tạo, Vật tư...)</li>
+      <li>Hạn chế: file lớn bị hệ thống cắt khỏi ngữ cảnh khi vượt giới hạn media → mất chi tiết, phải đọc lại</li>
+    </ul>
+  </div>
+  <div class="step">
+    <span class="tag badge b-blue">Bước 2</span>
+    <h3>Đọc &amp; xử lý file</h3>
+    <ul>
+      <li><b>Đường 1:</b> Read tool trực tiếp — chỉ hoạt động với file nhỏ, văn bản thuần</li>
+      <li><b>Đường 2 (fallback):</b> skill officefile-reader → Python: <b>pdfplumber</b> (PDF), <b>markitdown</b> (XLSX/DOCX), <b>pandoc</b> (DOCX lớn)</li>
+      <li>Xử lý nghiệp vụ: sinh văn bản hành chính bằng <b>python-docx</b></li>
+      <li>Nhiều lần phải sửa encoding (UTF-8) do Windows PowerShell mặc định cp1252</li>
+    </ul>
+  </div>
+  <div class="step">
+    <span class="tag badge b-blue">Bước 3</span>
+    <h3>Đầu ra</h3>
+    <ul>
+      <li>File <b>.docx</b> đúng thể thức hành chính (Times New Roman 13, đầy đủ điều khoản, nơi nhận, chữ ký)</li>
+      <li>File <b>.md</b> trích xuất nội dung khi đọc tài liệu</li>
+      <li>Lưu thẳng vào thư mục workspace người dùng đang mở, mở Word dùng ngay</li>
+      <li>Tóm tắt nội dung trả về qua chat kèm đường dẫn file</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. Tình trạng đọc file theo từng loại</h2>
+<div class="card">
+<table>
+  <tr><th>Loại file</th><th>Đọc trực tiếp</th><th>Fallback</th><th>Kết quả thực tế</th><th>Đánh giá độ ổn định</th></tr>
+  <tr><td>PDF</td><td><span class="badge b-red">Không hỗ trợ</span> (model giới hạn)</td><td>pdfplumber</td><td>Thành công, trích được toàn bộ 29 trang</td><td><span class="badge b-green">Ổn định sau khi có pipeline chuẩn</span></td></tr>
+  <tr><td>XLSX lớn</td><td><span class="badge b-red">Fail</span> (vượt giới hạn ZIP)</td><td>markitdown</td><td>Thành công cả 2 file; file lớn bị cắt log → đọc tiếp phần sau</td><td><span class="badge b-green">Ổn định</span></td></tr>
+  <tr><td>DOCX</td><td><span class="badge b-red">Fail</span> (binary / ZIP lỗi)</td><td>markitdown / pandoc</td><td>Thành công; file lớn (2704 dòng) xử lý chậm nhưng đầy đủ</td><td><span class="badge b-green">Ổn định</span></td></tr>
+  <tr><td>Tên file tiếng Việt qua command line</td><td><span class="badge b-red">Fail</span> (hỏng ký tự)</td><td>Viết script .py thành file, truyền path trong script</td><td>Thành công sau khi đổi cách truyền</td><td><span class="badge b-orange">Nhạy cảm — cần quy trình cố định</span></td></tr>
+</table>
+<p class="note">Kết luận: AI local <b>không thể đọc file trực tiếp bằng công cụ mặc định</b>, nhưng <b>luôn có đường thoát</b> qua pipeline Python/officecli — miễn là dùng đúng quy trình (script file + UTF-8).</p>
+</div>
+
+<h2>4. Độ ổn định &amp; các vấn đề gặp phải</h2>
+<div class="card">
+  <div class="issue"><div class="sev"><span class="badge b-red">Nghiêm trọng</span></div><div class="txt"><b>Read tool thất bại với PDF và file Office lớn</b> — "ZIP entry exceeds limit", "model không hỗ trợ PDF" cho cả 3 file đầu tiên. Đây là nguyên nhân khiến mọi phiên đọc file đều phải đi đường vòng.<div class="fix">Fix: có skill officefile-reader sẵn sàng fallback — đã hoạt động ổn định trong phiên.</div></div></div>
+  <div class="issue"><div class="sev"><span class="badge b-red">Nghiêm trọng</span></div><div class="txt"><b>Encoding Windows: UnicodeEncodeError (charmap/cp1252)</b> — mọi lệnh in ra ký tự tiếng Việt/emoji qua PowerShell đều vỡ. Tên file tiếng Việt bị hỏng ký tự khi truyền qua command line. Đây là nguồn lỗi lớn nhất trong phiên (~7 lần).<div class="fix">Fix: set stdout = utf-8 trong script; viết script thành file rồi chạy thay vì python -c; bỏ emoji khỏi print.</div></div></div>
+  <div class="issue"><div class="sev"><span class="badge b-orange">Trung bình</span></div><div class="txt"><b>Lỗi API python-docx</b> — add_run("...", bold=True) không hợp lệ; BOM utf-8-sig dính vào script khi Set-Content từ PowerShell → lỗi syntax dòng 1.<div class="fix">Fix: set thuộc tính run sau khi tạo; ghi file bằng open(..., encoding='utf-8-sig') khi đọc, utf-8 khi ghi.</div></div></div>
+  <div class="issue"><div class="sev"><span class="badge b-orange">Trung bình</span></div><div class="txt"><b>python -c đa dòng không tin cậy qua PowerShell</b> — escaping chuỗi lồng nhau bị nuốt lệnh, phải thử lại nhiều vòng.<div class="fix">Fix: luôn viết script .py vào file tạm rồi chạy (đã thành công ổn định).</div></div></div>
+  <div class="issue"><div class="sev"><span class="badge b-orange">Trung bình</span></div><div class="txt"><b>Log output bị cắt giữa chừng với file lớn</b> — file XLSX thứ 3 cắt ở dòng 293, phải đọc tiếp phần sau từ file output.<div class="fix">Fix: tool tự lưu output đầy đủ ra file, đọc tiếp bằng offset — không mất dữ liệu.</div></div></div>
+  <div class="issue"><div class="sev"><span class="badge b-gray">Nhẹ</span></div><div class="txt"><b>Nội dung lớn bị compact khỏi ngữ cảnh</b> — attachment vượt giới hạn media bị hệ thống cắt, mất chi tiết giữa phiên, phải đọc lại từ file output đã lưu.<div class="fix">Fix: lưu kết quả trích xuất ra file ngay khi đọc — đã áp dụng đúng.</div></div></div>
+</div>
+
+<h2>5. Happy case — case đã chuyển thành thành công trọn vẹn</h2>
+<div class="card">
+<ul class="plain">
+  <li><span class="ok">✓ Đọc 3 file đính kèm (PDF chương trình đào tạo BSĐK + 2 XLSX danh sách nhân sự)</span> — trích xuất đầy đủ, tóm tắt chính xác nội dung, liên kết được dữ liệu 3 file với nhau.</li>
+  <li><span class="ok">✓ Tạo QĐ phân công người hướng dẫn thực hành (.docx)</span> — khung QĐ chuẩn thể thức hành chính y tế, đầy đủ căn cứ pháp lý, điều khoản, nơi nhận, chữ ký.</li>
+  <li><span class="ok">✓ Điền dữ liệu thật vào QĐ</span> — 1 người HD + 5 BSĐK, đúng cấu trúc yêu cầu, thành công ngay lần đầu.</li>
+  <li><span class="ok">✓ Cập nhật QĐ theo NĐ 96/2023/NĐ-CP và NĐ 289/2024/NĐ-CP</span> — bổ sung 5 trách nhiệm pháp lý của người hướng dẫn, đúng quy định mới nhất.</li>
+  <li><span class="ok">✓ Đọc &amp; tóm tắt danh mục gói mua sắm hóa chất XN</span> — dựng lại timeline LCNT 19 bước từ 06/02 → 14/04/2026 kèm mã hồ sơ (E-HSMT, KHLCNT, HĐKT).</li>
+  <li><span class="ok">✓ Đọc báo cáo đồ án lớn (2704 dòng)</span> — qua pandoc, tóm tắt đúng kiến trúc hệ thống quản lý thư viện.</li>
+</ul>
+<p class="note">Điểm chung của happy case: đều đi qua <b>quy trình chuẩn đã được "dọn đường"</b> — script file + UTF-8 + fallback tool đúng loại. Khi đã có quy trình, tốc độ và độ chính xác đạt 100%.</p>
+</div>
+
+<h2>6. Kết luận &amp; đề xuất</h2>
+<div class="concl">
+<b>Kết luận chung:</b> AI local <b>hoạt động hiệu quả và ổn định về kết quả cuối cùng</b> — 6/6 case thành công, đầu ra đúng thể thức, sẵn sàng sử dụng. Tuy nhiên độ ổn định <b>chưa cao ở tầng kỹ thuật</b>: tỷ lệ thành công ngay lần đầu chỉ ~50%, phần lớn lỗi đến từ môi trường Windows (encoding, PowerShell, giới hạn Read tool), không phải từ lỗi logic nghiệp vụ.
+</div>
+<div class="warn">
+<b>Cảnh báo:</b> 3 rủi ro cần theo dõi — (1) file đính kèm lớn bị cắt khỏi ngữ cảnh giữa phiên; (2) mọi phiên có file tiếng Việt/Office đều tiêu tốn thời gian sửa encoding; (3) nếu không có pipeline Python/officecli trên máy, toàn bộ khả năng đọc file sẽ sụp đổ.
+</div>
+<div class="card">
+<ul class="plain">
+  <li><b>Chuẩn hóa quy trình đọc file:</b> mọi phiên có file Office/PDF → vào thẳng skill officefile-reader, không thử Read tool trước (tiết kiệm ~2–3 vòng thử/phiên).</li>
+  <li><b>Cấm python -c đa dòng:</b> luôn viết script .py vào file tạm + set UTF-8 stdout — loại bỏ nguồn lỗi lớn nhất.</li>
+  <li><b>Không dùng emoji trong print của script</b> — thay bằng ký tự ASCII.</li>
+  <li><b>Lưu output trích xuất ra file ngay</b> — chống mất dữ liệu khi context bị compact.</li>
+  <li><b>Đóng gói pipeline đọc file thành 1 script dùng chung</b> (nhận path, tự chọn công cụ theo đuôi file, tự set UTF-8) — giảm ~9 lần thất bại trung gian/phiên xuống còn 0.</li>
+</ul>
+</div>
+
+<footer>Báo cáo sinh tự động từ phân tích transcript phiên làm việc — dữ liệu thống kê ước tính theo các bước thử/fix trong transcript</footer>
+</div>
+</body>
+</html>
