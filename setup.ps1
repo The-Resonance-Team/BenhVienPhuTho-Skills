@@ -62,6 +62,18 @@ function Test-OpenWorkInstalled {
     ) -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*OpenWork*" })
 }
 
+# --- Helper: MS Word desktop available as COM object (needed to read legacy .doc) ---
+function Test-WordCom {
+    try {
+        $w = New-Object -ComObject Word.Application
+        $w.Quit()
+        [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($w)
+        return $true
+    } catch {
+        return $false
+    }
+}
+
 # --- CheckOnly mode: report what this machine has, then exit ---
 if ($CheckOnly) {
     Write-Host "`n[CHECK] Environment report:" -ForegroundColor Cyan
@@ -70,6 +82,7 @@ if ($CheckOnly) {
         Write-Host ("  [{0}] {1}" -f $(if (Test-CommandExists $tool) { "OK " } else { "-- " }), $tool)
     }
     Write-Host "  [i] OpenWork: $(if (Test-OpenWorkInstalled) { 'installed' } else { 'not installed' })"
+    Write-Host "  [i] MS Word COM: $(if (Test-WordCom) { 'available' } else { 'MISSING (needed to read .doc)' })"
     exit 0
 }
 
@@ -280,6 +293,61 @@ if (Test-CommandExists "tesseract") {
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
 
 # ==========================================
+# [3e/8] MS Word desktop (Word COM — reads legacy .doc files)
+# ==========================================
+Write-Host "`n[3e/8] Checking MS Word (Word COM for reading .doc)..." -ForegroundColor Cyan
+if (Test-WordCom) {
+    Write-Host "  [SKIP] MS Word already installed" -ForegroundColor DarkGray
+} else {
+    # Install Word-only via the Office Deployment Tool (official enterprise
+    # installer, lightest possible — excludes Excel/PPT/Outlook/...).
+    # NOTE: O365ProPlusRetail still needs the user to sign in / activate
+    # Word once after install.
+    $odtDir = "$env:TEMP\odt"
+    $odtExe = "$env:TEMP\officedeploymenttool.exe"
+    $odtUrl = "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_17105-20124.exe"
+    $configXml = @'
+<Configuration>
+  <Add OfficeClientEdition="64" Channel="Current">
+    <Product ID="O365ProPlusRetail">
+      <ExcludeApp ID="Access" />
+      <ExcludeApp ID="Excel" />
+      <ExcludeApp ID="Groove" />
+      <ExcludeApp ID="Lync" />
+      <ExcludeApp ID="OneDrive" />
+      <ExcludeApp ID="OneNote" />
+      <ExcludeApp ID="Outlook" />
+      <ExcludeApp ID="PowerPoint" />
+      <ExcludeApp ID="Publisher" />
+      <ExcludeApp ID="Teams" />
+    </Product>
+  </Add>
+  <Display Level="None" AcceptEULA="TRUE" />
+</Configuration>
+'@
+    if (Get-File -Url $odtUrl -Out $odtExe) {
+        Write-Host "  [*] Extracting Office Deployment Tool..." -ForegroundColor Yellow
+        New-Item -ItemType Directory -Force -Path $odtDir | Out-Null
+        Start-Process $odtExe -ArgumentList "/quiet /extract:`"$odtDir`"" -Wait -NoNewWindow
+        $configPath = Join-Path $odtDir "config-word-only.xml"
+        Set-Content -Path $configPath -Value $configXml -Encoding ASCII
+        $setupExe = Join-Path $odtDir "setup.exe"
+        if (Test-Path $setupExe) {
+            Write-Host "  [*] Installing Word (Word-only, ~2GB download)..." -ForegroundColor Yellow
+            Start-Process $setupExe -ArgumentList "/configure `"$configPath`"" -Wait -NoNewWindow
+            if (Test-WordCom) {
+                Write-Host "  [OK] MS Word installed" -ForegroundColor Green
+            } else {
+                Write-Host "  [!] Word installed but not usable yet — sign in to Microsoft 365 to activate." -ForegroundColor DarkYellow
+            }
+        }
+    }
+    if (-not (Test-WordCom)) {
+        Write-Host "  [!] MS Word not available. Install any Office edition manually (https://www.microsoft.com/microsoft-365) or: winget install Microsoft.Office" -ForegroundColor Red
+    }
+}
+
+# ==========================================
 # [4/8] OfficeCLI
 # ==========================================
 Write-Host "`n[4/8] Checking OfficeCLI..." -ForegroundColor Cyan
@@ -445,7 +513,7 @@ if (-not $Department) {
 } elseif (-not (Test-CommandExists "npx")) {
     Write-Host "  [!] npx not found (Node.js step failed?). Cannot install skills." -ForegroundColor Red
 } else {
-    $CommonSkills = @("officecli", "grilling", "orchestrator", "office-docx", "office-pdf", "office-pptx", "office-xlsx")
+    $CommonSkills = @("officecli", "grilling", "orchestrator", "office-doc", "office-docx", "office-pdf", "office-pptx", "office-xlsx")
     $skillArgs = @("-y", "skills@latest", "add", $SkillsRepo, "--agent", "opencode", "--global", "--copy", "--yes")
     foreach ($skillName in $CommonSkills) { $skillArgs += @("--skill", $skillName) }
     $skillArgs += @("--skill", $Department)
