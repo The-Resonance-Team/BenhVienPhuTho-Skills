@@ -9,7 +9,7 @@
 .NOTES
     First run (if script is blocked by policy or OneDrive Zone-Identifier):
       powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -CheckOnly
-    The script unblocks itself and sets execution policy on first run — subsequent calls work directly:
+    The script unblocks itself and sets execution policy on first run -- subsequent calls work directly:
       .\setup.ps1 -Department phong-cntt
       .\setup.ps1 -SkillOnly -Department phong-cntt
       .\setup.ps1 -CheckOnly
@@ -24,13 +24,13 @@ param(
     [switch]$DryRun,
     # Skip tooling installation (Node, Python, OfficeCLI, OpenCode, OpenWork). Only install department skills.
     [switch]$SkillOnly,
-    # Detect OS, package managers, tools, network — report and exit. No installs, no elevation.
+    # Detect OS, package managers, tools, network -- report and exit. No installs, no elevation.
     [switch]$CheckOnly
 )
 
 $ErrorActionPreference = "Continue"
 
-# --- Auto-elevate to admin (skip in SkillOnly/CheckOnly mode — no system installs needed) ---
+# --- Auto-elevate to admin (skip in SkillOnly/CheckOnly mode -- no system installs needed) ---
 if (-not $SkillOnly -and -not $CheckOnly -and -not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "[*] Requesting admin privileges..." -ForegroundColor Yellow
     $fwd = "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
@@ -44,7 +44,7 @@ if (-not $SkillOnly -and -not $CheckOnly -and -not ([Security.Principal.WindowsP
 }
 
 # ==========================================
-# Tooling installation — skipped in SkillOnly mode
+# Tooling installation -- skipped in SkillOnly mode
 # ==========================================
 
 # --- Helper: Check command exists ---
@@ -293,14 +293,14 @@ if (Test-CommandExists "tesseract") {
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
 
 # ==========================================
-# [3e/8] MS Word desktop (Word COM — reads legacy .doc files)
+# [3e/8] MS Word desktop (Word COM -- reads legacy .doc files)
 # ==========================================
 Write-Host "`n[3e/8] Checking MS Word (Word COM for reading .doc)..." -ForegroundColor Cyan
 if (Test-WordCom) {
     Write-Host "  [SKIP] MS Word already installed" -ForegroundColor DarkGray
 } else {
     # Install Word-only via the Office Deployment Tool (official enterprise
-    # installer, lightest possible — excludes Excel/PPT/Outlook/...).
+    # installer, lightest possible -- excludes Excel/PPT/Outlook/...).
     # NOTE: O365ProPlusRetail still needs the user to sign in / activate
     # Word once after install.
     $odtDir = "$env:TEMP\odt"
@@ -338,7 +338,7 @@ if (Test-WordCom) {
             if (Test-WordCom) {
                 Write-Host "  [OK] MS Word installed" -ForegroundColor Green
             } else {
-                Write-Host "  [!] Word installed but not usable yet — sign in to Microsoft 365 to activate." -ForegroundColor DarkYellow
+                Write-Host "  [!] Word installed but not usable yet -- sign in to Microsoft 365 to activate." -ForegroundColor DarkYellow
             }
         }
     }
