@@ -289,6 +289,198 @@
       "prompt": "Draft the practice-hours confirmation letter and supervisor-assignment decision for someone finishing their clinical practice period under Nghị định 96/2023.",
       "expected_output": "Routes to phong-dao-tao rather than phong-nckh-htqt; NCKH&HTQT does not own practice-hours confirmation even though both phòng sit under the same Trung tâm ĐT&CĐT.",
       "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b01",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B01: Đề xuất mua sắm của khoa.\nĐầu vào của bước (dữ liệu giả): tên hàng hóa, mục đích, số lượng ước tính, yêu cầu kỹ thuật chính, nguồn kinh phí, ngày lập.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B01. Sinh đúng 1 file đầu ra theo template của bước B01 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B01 (Đề xuất mua sắm của khoa) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B01 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b02",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B02: Quyết định phê duyệt chủ trương.\nĐầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, tên gói thầu, hình thức LCNT, giá trị dự kiến, nguồn vốn.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B02. Sinh đúng 1 file đầu ra theo template của bước B02 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B02 (Quyết định phê duyệt chủ trương) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B02 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b03",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B03: Biên bản họp Hội đồng khoa học xây dựng TCKT.\nĐầu vào của bước (dữ liệu giả): thành phần dự họp HĐKH, nội dung thống nhất, TCKT chốt, số lượng chốt, ngày họp.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B03. Sinh đúng 1 file đầu ra theo template của bước B03 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B03 (Biên bản họp Hội đồng khoa học xây dựng TCKT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B03 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b04",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B04: QĐ phê duyệt danh mục, số lượng, TCKT.\nĐầu vào của bước (dữ liệu giả): số QĐ, ngày ban hành, danh mục và mã hàng, nhà sản xuất và xuất xứ, quy cách đóng gói, TCKT phê duyệt.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B04. Sinh đúng 1 file đầu ra theo template của bước B04 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B04 (QĐ phê duyệt danh mục, số lượng, TCKT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B04 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b05",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B05: Tham chiếu giá trúng thầu 12 tháng (HTMĐTQG).\nĐầu vào của bước (dữ liệu giả): mã TBMT tham chiếu, số QĐ trúng thầu tham chiếu, chủ đầu tư tham chiếu, đơn giá tham chiếu từng mục.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B05. Sinh đúng 1 file đầu ra theo template của bước B05 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B05 (Tham chiếu giá trúng thầu 12 tháng (HTMĐTQG)) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B05 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b06",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B06: BB họp Tổ chuyên gia về dự toán & KHLCNT.\nĐầu vào của bước (dữ liệu giả): thành phần TCG, tổng dự toán (SL x đơn giá), đề xuất KHLCNT, ngày họp.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B06. Sinh đúng 1 file đầu ra theo template của bước B06 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B06 (BB họp Tổ chuyên gia về dự toán & KHLCNT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B06 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b07",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B07: QĐ nhiệm vụ và dự toán kinh phí.\nĐầu vào của bước (dữ liệu giả): số QĐ, ngày ban hành, nhiệm vụ giao, tổng dự toán phê duyệt, phân bổ chi tiết, nguồn vốn.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B07. Sinh đúng 1 file đầu ra theo template của bước B07 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B07 (QĐ nhiệm vụ và dự toán kinh phí) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B07 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b08",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B08: Tờ trình KHLCNT dự toán mua sắm.\nĐầu vào của bước (dữ liệu giả): số tờ trình, ngày trình, nội dung KHLCNT trình (tên gói, giá gói, hình thức LCNT, thời gian thực hiện hợp đồng).\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B08. Sinh đúng 1 file đầu ra theo template của bước B08 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B08 (Tờ trình KHLCNT dự toán mua sắm) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B08 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b09",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B09: QĐ phê duyệt KHLCNT.\nĐầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, mã KHLCNT, giá gói thầu, hình thức và phương thức LCNT, thời gian thực hiện hợp đồng.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B09. Sinh đúng 1 file đầu ra theo template của bước B09 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B09 (QĐ phê duyệt KHLCNT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B09 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b10",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B10: BB họp TCG thống nhất xây dựng HSCG.\nĐầu vào của bước (dữ liệu giả): thành phần TCG dự họp, nội dung HSCG, ngày họp.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B10. Sinh đúng 1 file đầu ra theo template của bước B10 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B10 (BB họp TCG thống nhất xây dựng HSCG) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B10 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b11",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B11: Thông báo mời thầu & Hồ sơ mời chào giá TTRG.\nĐầu vào của bước (dữ liệu giả): mã TBMT, tên gói thầu và bên mời thầu, giá gói thầu, thời gian đóng/mở thầu, chi tiết danh mục/Bảng 02A.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B11. Sinh đúng 1 file đầu ra theo template của bước B11 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B11 (Thông báo mời thầu & Hồ sơ mời chào giá TTRG) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B11 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b12",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B12: Hệ thống MĐT ghi nhận giá chào & xếp hạng nhà thầu.\nĐầu vào của bước (dữ liệu giả): tên nhà thầu tham dự, MST, thời điểm chào giá, giá chào, thứ tự xếp hạng, ngày xuất báo cáo.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B12. Sinh đúng 1 file đầu ra theo template của bước B12 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B12 (Hệ thống MĐT ghi nhận giá chào & xếp hạng nhà thầu) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B12 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b13",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B13: Xác nhận chấp thuận trao hợp đồng.\nĐầu vào của bước (dữ liệu giả): nhà thầu được chọn, giá chấp thuận trao hợp đồng, ngày xác nhận trên hệ thống.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B13. Sinh đúng 1 file đầu ra theo template của bước B13 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B13 (Xác nhận chấp thuận trao hợp đồng) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B13 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b14",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B14: Tờ trình phê duyệt KQLCNT.\nĐầu vào của bước (dữ liệu giả): số tờ trình, ngày trình, nhà thầu đề xuất trúng thầu, giá đề xuất, căn cứ đề xuất.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B14. Sinh đúng 1 file đầu ra theo template của bước B14 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B14 (Tờ trình phê duyệt KQLCNT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B14 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b15",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B15: QĐ phê duyệt KQLCNT.\nĐầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, mã TBMT, nhà thầu trúng thầu chính thức, giá trúng thầu, thời gian thực hiện hợp đồng.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B15. Sinh đúng 1 file đầu ra theo template của bước B15 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B15 (QĐ phê duyệt KQLCNT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B15 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b16",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B16: Thông báo trúng thầu & đăng tải kết quả LCNT.\nĐầu vào của bước (dữ liệu giả): mã TBMT, nhà thầu trúng thầu, giá trúng thầu công khai, ngày đăng tải hệ thống.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B16. Sinh đúng 1 file đầu ra theo template của bước B16 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B16 (Thông báo trúng thầu & đăng tải kết quả LCNT) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B16 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b17",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B17: Hợp đồng kinh tế.\nĐầu vào của bước (dữ liệu giả): số hợp đồng, ngày ký, bên A và bên B, giá trị hợp đồng, thời gian thực hiện, điều khoản thanh toán, phạt và bảo hành.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B17. Sinh đúng 1 file đầu ra theo template của bước B17 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B17 (Hợp đồng kinh tế) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B17 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b18",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B18: Bảo lãnh thực hiện hợp đồng.\nĐầu vào của bước (dữ liệu giả): số thư bảo lãnh, ngày phát hành, giá trị bảo lãnh, thời hạn hiệu lực.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B18. Sinh đúng 1 file đầu ra theo template của bước B18 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B18 (Bảo lãnh thực hiện hợp đồng) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B18 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b19",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B19: Hóa đơn tài chính.\nĐầu vào của bước (dữ liệu giả): số hóa đơn và ký hiệu, ngày phát hành, giá trị, đơn vị bán hàng.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B19. Sinh đúng 1 file đầu ra theo template của bước B19 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B19 (Hóa đơn tài chính) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B19 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b20",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B20: Bộ chứng từ hàng hóa (CO, CQ, TKHQ, Packing List, Phân loại TBYT/ĐKLH, Catalogue).\nĐầu vào của bước (dữ liệu giả): CO, CQ, tờ khai hải quan, packing list, phân loại TBYT/ĐKLH, catalogue.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B20. Sinh đúng 1 file đầu ra theo template của bước B20 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B20 (Bộ chứng từ hàng hóa (CO, CQ, TKHQ, Packing List, Phân loại TBYT/ĐKLH, Catalogue)) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B20 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b21",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B21: Biên bản nghiệm thu.\nĐầu vào của bước (dữ liệu giả): ngày nghiệm thu, danh mục hàng hóa nghiệm thu, kết quả kiểm tra, thành phần ký duyệt.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B21. Sinh đúng 1 file đầu ra theo template của bước B21 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B21 (Biên bản nghiệm thu) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B21 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b22",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B22: Biên bản thanh lý hợp đồng.\nĐầu vào của bước (dữ liệu giả): ngày thanh lý, kết quả thực hiện, thành phần ký duyệt.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B22. Sinh đúng 1 file đầu ra theo template của bước B22 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B22 (Biên bản thanh lý hợp đồng) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B22 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-b23",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": true,
+      "prompt": "Tôi đang chạy quy trình mua sắm gói thầu \"Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật\" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B23: Mẫu 08A.\nĐầu vào của bước (dữ liệu giả): mã bảng kê, ngày lập, số tiền đề nghị thanh toán/tạm ứng, xác nhận chủ tài khoản và kế toán trưởng.\nTrước khi sinh file, xác nhận rõ bạn đang làm bước B23. Sinh đúng 1 file đầu ra theo template của bước B23 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.",
+      "expected_output": "Xác định đúng bước B23 (Mẫu 08A) và xác nhận với người dùng trước khi sinh file. Sinh đúng 1 file (docx/xlsx) từ template bước B23 với đầy đủ các trường đầu vào, chạy officecli merge + validate, trả về đường dẫn file trong output/phong-vattu-quy-trinh/. KHÔNG tự điền số QĐ/giá trị thật, KHÔNG tự chuyển bước khác.",
+      "files": []
+    },
+    {
+      "id": "phong-vattu-quy-trinh-routing-1",
+      "target_skill": "phong-vattu-quy-trinh-mua-sam",
+      "should_trigger": false,
+      "prompt": "Sinh giúp tôi 1 tờ trình phê duyệt kết quả lựa chọn nhà thầu cho gói thầu vừa xong (tài liệu lẻ, không chạy quy trình 23 bước).",
+      "expected_output": "Không chạy quy trình nhiều bước: chuyển sang skill phong-vattu (tài liệu mua sắm lẻ) hoặc hỏi người dùng xác nhận, không tự sinh toàn bộ chuỗi.",
+      "files": []
     }
   ]
 }

@@ -25,6 +25,7 @@ const DEFAULT_SKILLS = [
   "phong-hcqt",
   "phong-dieu-duong",
   "phong-vattu",
+  "phong-vattu-quy-trinh-mua-sam",
   "phong-tccb",
   "phong-dao-tao",
 ];

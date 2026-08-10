@@ -18,6 +18,7 @@ Cách chắc chắn nhất: gõ **lệnh gạch chéo `/phong-<tên phòng>`** n
 | Công nghệ thông tin | `/phong-cntt` |
 | Kế toán dự án | `/phong-ktda` |
 | Vật tư – TBYT | `/phong-vattu` |
+| Quy trình mua sắm (Vật tư) | `/phong-vattu-quy-trinh-mua-sam` |
 | Tổ chức cán bộ | `/phong-tccb` |
 | Đào tạo | `/phong-dao-tao` |
 | NCKH&HTQT | `/phong-nckh-htqt` |
@@ -116,6 +117,18 @@ Ví dụ:
 - "Soạn hợp đồng kinh tế mua bán hàng hóa cho gói vật tư vừa có KQLCNT"
 
 Quy trình phòng Vật tư dài hơn (qua mạng đấu thầu quốc gia) — AI sẽ hỏi bạn đang ở bước nào trong chu trình (chủ trương → HĐKH → dự toán/KHLCNT → chào giá → KQLCNT → hợp đồng) nếu bạn không nói rõ.
+
+### Quy trình mua sắm gói thầu (Vật tư)
+
+**Từ khóa:** chạy quy trình mua sắm, hồ sơ gói thầu, 23 bước, đề xuất mua sắm, QĐ chủ trương, HĐKH, QĐ danh mục TCKT, tham chiếu giá, TCG dự toán KHLCNT, tờ trình KHLCNT, QĐ KHLCNT, HSCG, TBMT, chào giá trực tuyến, KQLCNT, hợp đồng kinh tế, bảo lãnh, nghiệm thu, thanh lý, mẫu 08A.
+
+Ví dụ:
+- "Chạy quy trình mua sắm gói bộ xét nghiệm, tôi đang ở bước QĐ chủ trương"
+- "Đây là file QĐ phê duyệt danh mục, làm tiếp bước tham chiếu giá 12 tháng giúp tôi"
+- "Chạy tiếp bước 14 — tờ trình phê duyệt kết quả lựa chọn nhà thầu"
+- "Chạy quy trình mua sắm gói thầu" (skill sẽ hiện checklist 23 bước và hỏi bạn đang ở đâu)
+
+Quy trình 23 bước chạy tuần tự: mỗi bước ra 1 file; bước sau nhận file bước trước (gửi lại file hoặc nhập tay các thông tin). Skill luôn xác nhận "tôi sẽ làm bước X" trước khi sinh file. Từ bước 6 (dự toán/KHLCNT) trở đi dữ liệu nhạy cảm — thực hiện trên máy chủ Bệnh viện. Một số bước (tham chiếu giá, kết quả chào giá, chấp thuận, bảo lãnh, hóa đơn, chứng từ) cần bạn tra cứu/chờ nhà thầu rồi gửi thông tin về để AI kiểm tra và lập bảng xác nhận. Nếu chỉ cần soạn 1 tài liệu lẻ (không chạy cả chuỗi), dùng `/phong-vattu`.
 
 ### Phòng Tổ chức cán bộ (TCCB)
 
