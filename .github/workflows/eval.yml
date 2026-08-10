@@ -35,7 +35,7 @@ jobs:
   behavior-run:
     name: Behavior run (promptfoo + OpenCode)
     runs-on: ubuntu-latest
-    # 36 cases × ~1 min × concurrency 2 + cold start. Headroom for slow
+    # 60 cases (incl. 24 quy-trinh flow steps) × ~1 min × concurrency 4 + cold start. Headroom for slow
     # vLLM responses from GitHub-hosted runners.
     timeout-minutes: 90
     needs: validate-evals
@@ -78,6 +78,9 @@ jobs:
       - name: Install skills from this checkout
         run: npx -y skills@latest add . --agent opencode --global --skill '*' --copy --yes
 
+      - name: Install officecli (runtime templates merge in quy-trinh cases)
+        run: npm install -g @officecli/officecli
+
       - name: Run behavior run
         id: behavior_run
         continue-on-error: true # report-only — see docs/adr/0001-*
@@ -86,7 +89,7 @@ jobs:
           npx -y promptfoo@latest eval \
             -c evals/promptfooconfig.yaml \
             -o evals/results.json \
-            --max-concurrency 2 \
+            --max-concurrency 4 \
             --no-progress-bar \
             > evals/behavior-run-summary.txt 2>&1
           echo "promptfoo exit=$?"

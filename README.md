@@ -1,5 +1,5 @@
 # BenhVienPhuTho-Skills
-Claude plugin skills for BVĐK tỉnh Phú Thọ — HCQT, Điều dưỡng, QLCL, CNTT, KTDA, Vật tư, TCCB, Đào tạo, NCKH&HTQT, officecli, office-doc, setup, grilling
+Claude plugin skills for BVĐK tỉnh Phú Thọ — HCQT, Điều dưỡng, QLCL, CNTT, KTDA, Vật tư, Quy trình mua sắm, TCCB, Đào tạo, NCKH&HTQT, officecli, office-doc, setup, grilling
 
 ## Setup (máy Windows)
 
