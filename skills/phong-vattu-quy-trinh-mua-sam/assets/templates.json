@@ -1,0 +1,26 @@
+{
+  "skill": "phong-vattu-quy-trinh-mua-sam",
+  "description": "Quy trình mua sắm gói thầu 23 bước (CGTTRG qua mạng đấu thầu quốc gia) — mỗi bước 1 file, bước sau nhận file bước trước",
+  "templates": [
+    { "slug": "b01-de-xuat-mua-sam", "output": "01-b01-de-xuat-mua-sam.docx", "depends": [] },
+    { "slug": "b02-qd-chu-truong", "output": "02-b02-qd-chu-truong.docx", "depends": ["01-b01-de-xuat-mua-sam.docx"] },
+    { "slug": "b03-bb-hop-hdkh", "output": "03-b03-bb-hop-hdkh.docx", "depends": ["02-b02-qd-chu-truong.docx"] },
+    { "slug": "b04-qd-phe-duyet-danh-muc-tckt", "output": "04-b04-qd-phe-duyet-danh-muc-tckt.docx", "depends": ["03-b03-bb-hop-hdkh.docx"] },
+    { "slug": "b05-bang-tham-chieu-gia", "output": "05-b05-bang-tham-chieu-gia.xlsx", "depends": ["04-b04-qd-phe-duyet-danh-muc-tckt.docx"] },
+    { "slug": "b06-bb-hop-tcg-du-toan-khlcnt", "output": "06-b06-bb-hop-tcg-du-toan-khlcnt.docx", "depends": ["05-b05-bang-tham-chieu-gia.xlsx"] },
+    { "slug": "b07-qd-nhiem-vu-du-toan", "output": "07-b07-qd-nhiem-vu-du-toan.docx", "depends": ["06-b06-bb-hop-tcg-du-toan-khlcnt.docx"] },
+    { "slug": "b08-to-trinh-khlcnt", "output": "08-b08-to-trinh-khlcnt.docx", "depends": ["07-b07-qd-nhiem-vu-du-toan.docx"] },
+    { "slug": "b09-qd-phe-duyet-khlcnt", "output": "09-b09-qd-phe-duyet-khlcnt.docx", "depends": ["08-b08-to-trinh-khlcnt.docx"] },
+    { "slug": "b10-bb-hop-tcg-xay-dung-hscg", "output": "10-b10-bb-hop-tcg-xay-dung-hscg.docx", "depends": ["09-b09-qd-phe-duyet-khlcnt.docx"] },
+    { "slug": "b11-hs-moi-chao-gia", "output": "11-b11-hs-moi-chao-gia.docx", "depends": ["10-b10-bb-hop-tcg-xay-dung-hscg.docx"] },
+    { "slug": "b11-pham-vi-cung-cap-02a", "output": "12-b11-pham-vi-cung-cap-02a.xlsx", "depends": ["11-b11-hs-moi-chao-gia.docx"] },
+    { "slug": "b14-to-trinh-kq-lcnt", "output": "13-b14-to-trinh-kq-lcnt.docx", "depends": ["09-b09-qd-phe-duyet-khlcnt.docx"] },
+    { "slug": "b15-qd-phe-duyet-kqlcnt", "output": "14-b15-qd-phe-duyet-kqlcnt.docx", "depends": ["13-b14-to-trinh-kq-lcnt.docx"] },
+    { "slug": "b17-hop-dong-kinh-te", "output": "15-b17-hop-dong-kinh-te.docx", "depends": ["14-b15-qd-phe-duyet-kqlcnt.docx"] },
+    { "slug": "b20-list-ho-so-yeu-cau", "output": "16-b20-list-ho-so-yeu-cau.xlsx", "depends": ["15-b17-hop-dong-kinh-te.docx"] },
+    { "slug": "b21-bb-nghiem-thu", "output": "17-b21-bb-nghiem-thu.docx", "depends": ["16-b20-list-ho-so-yeu-cau.xlsx"] },
+    { "slug": "b22-bb-thanh-ly-hop-dong", "output": "18-b22-bb-thanh-ly-hop-dong.docx", "depends": ["17-b21-bb-nghiem-thu.docx"] },
+    { "slug": "b23-mau-08a", "output": "19-b23-mau-08a.docx", "depends": ["18-b22-bb-thanh-ly-hop-dong.docx"] },
+    { "slug": "b00-bang-kiem-tra-xac-nhan", "output": "20-b00-bang-kiem-tra-xac-nhan.docx", "depends": [] }
+  ]
+}

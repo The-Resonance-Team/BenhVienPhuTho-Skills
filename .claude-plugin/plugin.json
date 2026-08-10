@@ -1,7 +1,7 @@
 {
   "name": "benhvienphutho-skills",
   "version": "1.0.0",
-  "description": "Hospital document skills for BVĐK tỉnh Phú Thọ — HCQT, Điều dưỡng, QLCL, CNTT, KTDA, Vật tư, TCCB, Đào tạo, NCKH&HTQT, plus common skills (officecli, office-doc, office-docx, office-pdf, office-pptx, office-xlsx, orchestrator, setup, grilling).",
+  "description": "Hospital document skills for BVĐK tỉnh Phú Thọ — HCQT, Điều dưỡng, QLCL, CNTT, KTDA, Vật tư, Quy trình mua sắm, TCCB, Đào tạo, NCKH&HTQT, plus common skills (officecli, office-docx, office-pdf, office-pptx, office-xlsx, orchestrator, setup, grilling).",
   "skills": [
     "phong-hcqt",
     "phong-dieu-duong",
@@ -9,6 +9,7 @@
     "phong-cntt",
     "phong-ktda",
     "phong-vattu",
+    "phong-vattu-quy-trinh-mua-sam",
     "phong-tccb",
     "phong-dao-tao",
     "phong-nckh-htqt",
