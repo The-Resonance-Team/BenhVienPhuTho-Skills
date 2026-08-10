@@ -63,15 +63,20 @@ function Test-OpenWorkInstalled {
 }
 
 # --- Helper: MS Word desktop available as COM object (needed to read legacy .doc) ---
+# COM startup is slow/flaky on first launch (Word "configuring" state, WPS shims,
+# anti-virus scanning), so retry a few times before declaring it missing.
 function Test-WordCom {
-    try {
-        $w = New-Object -ComObject Word.Application
-        $w.Quit()
-        [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($w)
-        return $true
-    } catch {
-        return $false
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            $w = New-Object -ComObject Word.Application
+            $w.Quit()
+            [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($w)
+            return $true
+        } catch {
+            Start-Sleep -Seconds 2
+        }
     }
+    return $false
 }
 
 # --- CheckOnly mode: report what this machine has, then exit ---
@@ -92,8 +97,13 @@ if ($SkillOnly) {
 
 # --- Set Execution Policy for current user ---
 Write-Host "`n[1/8] Setting Execution Policy (CurrentUser)..." -ForegroundColor Cyan
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
-Write-Host "  [OK] Execution Policy set to RemoteSigned" -ForegroundColor Green
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force -ErrorAction SilentlyContinue
+$policy = Get-ExecutionPolicy -Scope CurrentUser
+if ($policy -eq "RemoteSigned" -or (Get-ExecutionPolicy) -ne "Restricted") {
+    Write-Host "  [OK] Execution Policy: CurrentUser=$policy, Effective=$(Get-ExecutionPolicy)" -ForegroundColor Green
+} else {
+    Write-Host "  [!] Could not set Execution Policy (CurrentUser=$policy) -- run as admin: Set-ExecutionPolicy RemoteSigned" -ForegroundColor DarkYellow
+}
 
 # --- Helper: Try winget install ---
 function Install-Winget {
@@ -305,7 +315,7 @@ if (Test-WordCom) {
     # Word once after install.
     $odtDir = "$env:TEMP\odt"
     $odtExe = "$env:TEMP\officedeploymenttool.exe"
-    $odtUrl = "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_17105-20124.exe"
+    $odtUrl = "https://download.microsoft.com/download/6c1eeb25-cf8b-41d9-8d0d-cc1dbc032140/officedeploymenttool_20131-20090.exe"
     $configXml = @'
 <Configuration>
   <Add OfficeClientEdition="64" Channel="Current">
