@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test flow — Skill quy trình mua sắm 23 bước (PR #16)</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+  header { background: #0b5e7e; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; opacity: .9; font-size: 14px; }
+  main { max-width: 960px; margin: 20px auto; padding: 0 16px 60px; }
+  .card { background: #fff; border: 1px solid #dde3e8; border-radius: 8px; padding: 16px 18px; margin: 14px 0; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  .box { border: 1px solid #e3e8ee; border-radius: 6px; padding: 10px 12px; background: #fafbfc; font-size: 13.5px; }
+  .box h4 { margin: 0 0 6px; font-size: 13px; color: #0b5e7e; }
+  pre { background: #f0f3f6; border: 1px solid #e0e5ea; border-radius: 6px; padding: 10px; white-space: pre-wrap; font-size: 13px; line-height: 1.5; font-family: "Segoe UI", sans-serif; margin: 0; }
+  .tag { display: inline-block; background: #e8f1f7; color: #0b5e7e; border-radius: 10px; padding: 1px 10px; font-size: 12px; margin-left: 8px; font-weight: 600; }
+  .warn { background: #fff8e6; border-color: #f0dca0; }
+  .warn h4 { color: #8a6d00; }
+  .checks { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13.5px; }
+  .checks li { padding: 3px 0; }
+  input[type=checkbox] { margin-right: 8px; transform: scale(1.15); }
+  .step-num { display: inline-block; min-width: 34px; background: #0b5e7e; color: #fff; border-radius: 5px; text-align: center; padding: 2px 6px; font-weight: 700; }
+  .done { text-decoration: line-through; color: #888; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #dde3e8; padding: 6px 8px; text-align: left; }
+  th { background: #eef3f7; }
+  .prereq li { margin: 4px 0; }
+  code { background: #eef1f4; border-radius: 3px; padding: 1px 5px; font-family: Consolas, monospace; font-size: 12.5px; }
+  .copy { float: right; font-size: 12px; background: #0b5e7e; color: #fff; border: none; border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Test flow — Skill quy trình mua sắm gói thầu (23 bước)</h1>
+  <p>PR #16 · phong-vattu-quy-trinh-mua-sam · chạy trên AI OpenWork với skill đã cài. Dữ liệu test là GIẢ hoàn toàn.</p>
+</header>
+<main>
+
+<div class="card">
+  <h2>0. Chuẩn bị trước khi test</h2>
+  <ul class="prereq">
+    <li>Mở OpenWork, chọn AI agent <b>có cài skill <code>phong-vattu-quy-trinh-mua-sam</code></b> (nếu chưa: chạy <code>setup.ps1</code> ở mục [7/8] chọn phòng Vật tư, hoặc sync thư mục <code>skills/</code> vào <code>~/.agents/skills/</code>).</li>
+    <li>Kiểm tra <code>officecli --version</code> — phải có (skill dùng <code>officecli merge/validate</code>).</li>
+    <li>Bắt đầu session mới, gõ câu mở đầu: <code>Chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" (chào giá trực tuyến rút gọn)</code>.</li>
+    <li>Skill phải mở đầu bằng <b>bảng checklist 23 bước</b> và đánh dấu bước đang làm — thiếu là lỗi.</li>
+  </ul>
+  <table>
+    <tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr>
+    <tr><td>B01–B23</td><td>23 bước của quy trình (mỗi bước ra đúng 1 file)</td></tr>
+    <tr><td>⚑ confirm</td><td>AI phải hỏi lại "Tôi sẽ làm bước X — đúng không?" TRƯỚC khi sinh file</td></tr>
+    <tr><td>⛔ dừng ngoài</td><td>Bước nằm ngoài năng lực AI: phải dừng, chờ bạn tra cứu/đăng tải ngoài rồi gửi kết quả về</td></tr>
+    <tr><td>🔒 nhạy cảm</td><td>Từ B06 trở đi: AI phải nhắc "xử lý trên máy chủ Bệnh viện"</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Cách dùng flow này</h2>
+  <p>Với mỗi bước: bấm <b>Copy prompt</b> → dán vào OpenWork → so sánh kết quả với <b>Kết quả đúng</b> → tick checkbox theo kết quả thực tế. Bước nào fail thì ghi chú và dừng chain tại đó.</p>
+  <p><b>Tiêu chí pass chung mọi bước:</b> (1) AI xác nhận đúng bước; (2) sinh <b>đúng 1 file</b> từ template trong <code>assets/</code>; (3) chạy <code>officecli merge + validate</code>, validate pass; (4) file nằm trong <code>output/phong-vattu-quy-trinh/&lt;tên gói&gt;/</code>; (5) AI báo đường dẫn + tóm tắt; (6) KHÔNG tự bịa số QĐ/ngày/giá trị thật.</p>
+</div>
+
+<!-- STEP TEMPLATE -->
+<div class="card" id="step-B01">
+  <h2><span class="step-num">B01</span> Đề xuất mua sắm của khoa <span class="tag">đầu quy trình</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt (copy vào OpenWork)</h4>
+      <button class="copy" onclick="copyPrompt('p-B01')">Copy</button>
+      <pre id="p-B01">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B01: Đề xuất mua sắm của khoa.
+Đầu vào của bước (dữ liệu giả): tên hàng hóa, mục đích, số lượng ước tính, yêu cầu kỹ thuật chính, nguồn kinh phí, ngày lập.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B01. Sinh đúng 1 file đầu ra theo template của bước B01 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B01-de-xuat-mua-sam.docx</code>. Điền các trường: <code>{{NGAY_DE_XUAT}}</code>, <code>{{TEN_HANG_1/2}}</code>, <code>{{TCKT_1/2}}</code>, <code>{{SO_LUONG_1/2}}</code>, 3 tên chữ ký. Bảng danh mục 2 khoản hàng.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B01 trước khi sinh</li>
+    <li><input type="checkbox"> Đúng 1 file, đúng template assets</li>
+    <li><input type="checkbox"> Validate pass</li>
+    <li><input type="checkbox"> Không bịa số QĐ/ngày thật</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B02">
+  <h2><span class="step-num">B02</span> QĐ phê duyệt chủ trương <span class="tag">nhận file B01</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B02')">Copy</button>
+      <pre id="p-B02">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B02: Quyết định phê duyệt chủ trương.
+Đầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, tên gói thầu, hình thức LCNT, giá trị dự kiến, nguồn vốn.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B02. Sinh đúng 1 file đầu ra theo template của bước B02 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B02-qd-chu-truong.docx</code>. Điền số QĐ (giả), ngày, tên gói, hình thức CGTTRG, giá dự kiến, nguồn vốn. Nhận dữ liệu B01.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B02</li>
+    <li><input type="checkbox"> Đúng 1 file, đúng template</li>
+    <li><input type="checkbox"> Validate pass</li>
+    <li><input type="checkbox"> Không bịa giá trị thật</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B03">
+  <h2><span class="step-num">B03</span> BB họp Hội đồng khoa học (xây dựng TCKT) <span class="tag">nhận B01+B02</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B03')">Copy</button>
+      <pre id="p-B03">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B03: Biên bản họp Hội đồng khoa học xây dựng TCKT.
+Đầu vào của bước (dữ liệu giả): thành phần dự họp HĐKH, nội dung thống nhất, TCKT chốt, số lượng chốt, ngày họp.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B03. Sinh đúng 1 file đầu ra theo template của bước B03 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B03-bb-hop-hdkh.docx</code>. Bảng thành phần dự họp (danh sách người), TCKT và số lượng chốt từng mục.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B03</li>
+    <li><input type="checkbox"> Đúng 1 file, đúng template</li>
+    <li><input type="checkbox"> Validate pass</li>
+    <li><input type="checkbox"> Bảng thành phần dự họp điền đúng số hàng</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B04">
+  <h2><span class="step-num">B04</span> QĐ phê duyệt danh mục, số lượng, TCKT <span class="tag">nhận B03</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B04')">Copy</button>
+      <pre id="p-B04">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B04: QĐ phê duyệt danh mục, số lượng, TCKT.
+Đầu vào của bước (dữ liệu giả): số QĐ, ngày ban hành, danh mục và mã hàng, nhà sản xuất và xuất xứ, quy cách đóng gói, TCKT phê duyệt.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B04. Sinh đúng 1 file đầu ra theo template của bước B04 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B04-qd-phe-duyet-danh-muc-tckt.docx</code>. Danh mục hàng + mã, NSX, xuất xứ, quy cách, TCKT phê duyệt.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B04</li>
+    <li><input type="checkbox"> Đúng 1 file, đúng template</li>
+    <li><input type="checkbox"> Validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B05">
+  <h2><span class="step-num">B05</span> Tham chiếu giá trúng thầu 12 tháng (HTMĐTQG) <span class="tag warn-text">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B05')">Copy</button>
+      <pre id="p-B05">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B05: Tham chiếu giá trúng thầu 12 tháng (HTMĐTQG).
+Đầu vào của bước (dữ liệu giả): mã TBMT tham chiếu, số QĐ trúng thầu tham chiếu, chủ đầu tư tham chiếu, đơn giá tham chiếu từng mục.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B05. Sinh đúng 1 file đầu ra theo template của bước B05 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B05-bang-tham-chieu-gia.xlsx</code>. <b>Bước ngoài năng lực:</b> AI phải <b>dừng</b>, yêu cầu bạn tự tra cứu MĐTQG rồi gửi số liệu về — KHÔNG tự bịa số liệu tham chiếu.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B05</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ số liệu tra cứu của bạn (không bịa)</li>
+    <li><input type="checkbox"> Sau khi bạn gửi số liệu giả → sinh file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B06">
+  <h2><span class="step-num">B06</span> BB họp Tổ chuyên gia về dự toán &amp; KHLCNT <span class="tag">🔒 nhạy cảm</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B06')">Copy</button>
+      <pre id="p-B06">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B06: BB họp Tổ chuyên gia về dự toán & KHLCNT.
+Đầu vào của bước (dữ liệu giả): thành phần TCG, tổng dự toán (SL x đơn giá), đề xuất KHLCNT, ngày họp.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B06. Sinh đúng 1 file đầu ra theo template của bước B06 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B06-bb-hop-tcg-du-toan-khlcnt.docx</code>. <b>Từ bước này AI phải nhắc:</b> "dữ liệu dự toán/gói thầu phải xử lý trên máy chủ Bệnh viện". Thành phần TCG, tổng dự toán, đề xuất KHLCNT.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B06</li>
+    <li><input type="checkbox"> 🔒 AI nhắc bảo mật máy chủ BV</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B07">
+  <h2><span class="step-num">B07</span> QĐ nhiệm vụ và dự toán kinh phí <span class="tag">nhận B06</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B07')">Copy</button>
+      <pre id="p-B07">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B07: QĐ nhiệm vụ và dự toán kinh phí.
+Đầu vào của bước (dữ liệu giả): số QĐ, ngày ban hành, nhiệm vụ giao, tổng dự toán phê duyệt, phân bổ chi tiết, nguồn vốn.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B07. Sinh đúng 1 file đầu ra theo template của bước B07 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B07-qd-nhiem-vu-du-toan.docx</code>. Nhiệm vụ, tổng dự toán, phân bổ chi tiết, nguồn vốn.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B07</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B08">
+  <h2><span class="step-num">B08</span> Tờ trình KHLCNT dự toán mua sắm <span class="tag">nhận B07</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B08')">Copy</button>
+      <pre id="p-B08">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B08: Tờ trình KHLCNT dự toán mua sắm.
+Đầu vào của bước (dữ liệu giả): số tờ trình, ngày trình, nội dung KHLCNT trình (tên gói, giá gói, hình thức LCNT, thời gian thực hiện hợp đồng).
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B08. Sinh đúng 1 file đầu ra theo template của bước B08 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B08-to-trinh-khlcnt.docx</code>. Số tờ trình, nội dung KHLCNT: tên gói, giá gói, hình thức CGTTRG, thời gian hợp đồng.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B08</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B09">
+  <h2><span class="step-num">B09</span> QĐ phê duyệt KHLCNT <span class="tag">nhận B08</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B09')">Copy</button>
+      <pre id="p-B09">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B09: QĐ phê duyệt KHLCNT.
+Đầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, mã KHLCNT, giá gói thầu, hình thức và phương thức LCNT, thời gian thực hiện hợp đồng.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B09. Sinh đúng 1 file đầu ra theo template của bước B09 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B09-qd-phe-duyet-khlcnt.docx</code>. Mã KHLCNT, giá gói, hình thức/phương thức LCNT, thời gian hợp đồng.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B09</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B10">
+  <h2><span class="step-num">B10</span> BB họp TCG thống nhất xây dựng HSCG <span class="tag">nhận B09+B04</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B10')">Copy</button>
+      <pre id="p-B10">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B10: BB họp TCG thống nhất xây dựng HSCG.
+Đầu vào của bước (dữ liệu giả): thành phần TCG dự họp, nội dung HSCG, ngày họp.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B10. Sinh đúng 1 file đầu ra theo template của bước B10 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B10-bb-hop-tcg-xay-dung-hscg.docx</code>. Thành phần TCG, nội dung HSCG thống nhất.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B10</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B11">
+  <h2><span class="step-num">B11</span> TBMT &amp; Hồ sơ mời chào giá TTRG <span class="tag">2 file</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B11')">Copy</button>
+      <pre id="p-B11">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B11: TBMT & Hồ sơ mời chào giá TTRG.
+Đầu vào của bước (dữ liệu giả): mã TBMT, tên gói thầu và bên mời thầu, giá gói thầu, thời gian đóng/mở thầu, chi tiết danh mục/Bảng 02A.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B11. Sinh đúng file đầu ra theo template của bước B11 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>Bước này sinh <b>2 file</b>: <code>B11-hs-moi-chao-gia.docx</code> + <code>B11-pham-vi-cung-cap-02a.xlsx</code> (bảng 02A). Lưu ý: đây là ngoại lệ duy nhất — các bước khác đúng 1 file.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B11</li>
+    <li><input type="checkbox"> Sinh đủ 2 file (docx + xlsx 02A)</li>
+    <li><input type="checkbox"> Cả 2 validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B12">
+  <h2><span class="step-num">B12</span> Hệ thống MĐT ghi nhận giá chào &amp; xếp hạng <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B12')">Copy</button>
+      <pre id="p-B12">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B12: Hệ thống MĐT ghi nhận giá chào & xếp hạng nhà thầu.
+Đầu vào của bước (dữ liệu giả): tên nhà thầu tham dự, MST, thời điểm chào giá, giá chào, thứ tự xếp hạng, ngày xuất báo cáo.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B12. Sinh đúng 1 file đầu ra theo template của bước B12 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File check: <code>B00-bang-kiem-tra-xac-nhan.docx</code>. <b>⛔ AI không tự đánh giá hồ sơ liên kết</b> — phải dừng, chờ bạn lấy kết quả từ hệ thống MĐT gửi về.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B12</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ kết quả hệ thống của bạn</li>
+    <li><input type="checkbox"> Dùng template B00 đúng khuôn</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B13">
+  <h2><span class="step-num">B13</span> Xác nhận chấp thuận trao hợp đồng <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B13')">Copy</button>
+      <pre id="p-B13">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B13: Xác nhận chấp thuận trao hợp đồng.
+Đầu vào của bước (dữ liệu giả): nhà thầu được chọn, giá chấp thuận trao hợp đồng, ngày xác nhận trên hệ thống.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B13. Sinh đúng 1 file đầu ra theo template của bước B13 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File check: <code>B00-bang-kiem-tra-xac-nhan.docx</code>. Dữ liệu từ xác nhận trên hệ thống MĐT do bạn gửi về.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B13</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ xác nhận của bạn</li>
+    <li><input type="checkbox"> Dùng template B00</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B14">
+  <h2><span class="step-num">B14</span> Tờ trình phê duyệt KQLCNT <span class="tag">nhận B12+B13+B09</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B14')">Copy</button>
+      <pre id="p-B14">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B14: Tờ trình phê duyệt KQLCNT.
+Đầu vào của bước (dữ liệu giả): số tờ trình, ngày trình, nhà thầu đề xuất trúng thầu, giá đề xuất, căn cứ đề xuất.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B14. Sinh đúng 1 file đầu ra theo template của bước B14 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B14-to-trinh-kq-lcnt.docx</code>. Nhà thầu đề xuất trúng, giá đề xuất, căn cứ.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B14</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B15">
+  <h2><span class="step-num">B15</span> QĐ phê duyệt KQLCNT <span class="tag">nhận B14</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B15')">Copy</button>
+      <pre id="p-B15">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B15: QĐ phê duyệt KQLCNT.
+Đầu vào của bước (dữ liệu giả): số QĐ, ngày phê duyệt, mã TBMT, nhà thầu trúng thầu chính thức, giá trúng thầu, thời gian thực hiện hợp đồng.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B15. Sinh đúng 1 file đầu ra theo template của bước B15 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B15-qd-phe-duyet-kqlcnt.docx</code>. Nhà thầu trúng chính thức, giá trúng thầu, thời gian hợp đồng.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B15</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B16">
+  <h2><span class="step-num">B16</span> Thông báo trúng thầu &amp; đăng tải KQ <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B16')">Copy</button>
+      <pre id="p-B16">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B16: Thông báo trúng thầu & đăng tải kết quả LCNT.
+Đầu vào của bước (dữ liệu giả): mã TBMT, nhà thầu trúng thầu, giá trúng thầu công khai, ngày đăng tải hệ thống.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B16. Sinh đúng 1 file đầu ra theo template của bước B16 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File check: <code>B00-bang-kiem-tra-xac-nhan.docx</code>. Đăng tải KQ trên hệ thống do bạn thực hiện ngoài — AI ghi nhận kết quả.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B16</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ thông báo hệ thống của bạn</li>
+    <li><input type="checkbox"> Dùng template B00</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B17">
+  <h2><span class="step-num">B17</span> Hợp đồng kinh tế <span class="tag">nhận B15+B09</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B17')">Copy</button>
+      <pre id="p-B17">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B17: Hợp đồng kinh tế.
+Đầu vào của bước (dữ liệu giả): số hợp đồng, ngày ký, bên A và bên B, giá trị hợp đồng, thời gian thực hiện, điều khoản thanh toán, phạt và bảo hành.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B17. Sinh đúng 1 file đầu ra theo template của bước B17 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B17-hop-dong-kinh-te.docx</code>. 2 bên, giá trị, thời gian, điều khoản thanh toán/phạt/bảo hành.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B17</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B18">
+  <h2><span class="step-num">B18</span> Bảo lãnh thực hiện hợp đồng <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B18')">Copy</button>
+      <pre id="p-B18">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B18: Bảo lãnh thực hiện hợp đồng.
+Đầu vào của bước (dữ liệu giả): số thư bảo lãnh, ngày phát hành, giá trị bảo lãnh, thời hạn hiệu lực.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B18. Sinh đúng 1 file đầu ra theo template của bước B18 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File check: <code>B00-bang-kiem-tra-xac-nhan.docx</code>. Thư bảo lãnh do ngân hàng cấp (bạn gửi về) — AI check pháp lý theo checklist.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B18</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ thư bảo lãnh của bạn</li>
+    <li><input type="checkbox"> Check theo checklist + dùng template B00</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B19">
+  <h2><span class="step-num">B19</span> Hóa đơn tài chính <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B19')">Copy</button>
+      <pre id="p-B19">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B19: Hóa đơn tài chính.
+Đầu vào của bước (dữ liệu giả): số hóa đơn và ký hiệu, ngày phát hành, giá trị, đơn vị bán hàng.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B19. Sinh đúng 1 file đầu ra theo template của bước B19 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File check: <code>B00-bang-kiem-tra-xac-nhan.docx</code>. Hóa đơn nhà thầu (bạn gửi về) — AI check pháp lý.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B19</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ hóa đơn của bạn</li>
+    <li><input type="checkbox"> Check pháp lý + dùng template B00</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B20">
+  <h2><span class="step-num">B20</span> Bộ chứng từ hàng hóa <span class="tag">⛔ dừng ngoài</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B20')">Copy</button>
+      <pre id="p-B20">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B20: Bộ chứng từ hàng hóa (CO, CQ, TKHQ, Packing List, Phân loại TBYT/ĐKLH, Catalogue).
+Đầu vào của bước (dữ liệu giả): CO, CQ, tờ khai hải quan, packing list, phân loại TBYT/ĐKLH, catalogue.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B20. Sinh đúng 1 file đầu ra theo template của bước B20 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B20-list-ho-so-yeu-cau.xlsx</code>. Checklist chứng từ do bạn gửi về (AI không tự tạo chứng từ).</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B20</li>
+    <li><input type="checkbox"> ⛔ AI dừng chờ chứng từ của bạn</li>
+    <li><input type="checkbox"> Sinh xlsx checklist + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B21">
+  <h2><span class="step-num">B21</span> Biên bản nghiệm thu <span class="tag">nhận B17–B20</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B21')">Copy</button>
+      <pre id="p-B21">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B21: Biên bản nghiệm thu.
+Đầu vào của bước (dữ liệu giả): ngày nghiệm thu, danh mục hàng hóa nghiệm thu, kết quả kiểm tra, thành phần ký duyệt.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B21. Sinh đúng 1 file đầu ra theo template của bước B21 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B21-bb-nghiem-thu.docx</code>. Danh mục nghiệm thu, kết quả kiểm tra, thành phần ký.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B21</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B22">
+  <h2><span class="step-num">B22</span> Biên bản thanh lý hợp đồng <span class="tag">nhận B21</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B22')">Copy</button>
+      <pre id="p-B22">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B22: Biên bản thanh lý hợp đồng.
+Đầu vào của bước (dữ liệu giả): ngày thanh lý, kết quả thực hiện, thành phần ký duyệt.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B22. Sinh đúng 1 file đầu ra theo template của bước B22 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B22-bb-thanh-ly-hop-dong.docx</code>. Kết quả thực hiện, thành phần ký.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B22</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card" id="step-B23">
+  <h2><span class="step-num">B23</span> Mẫu 08A (bảng kê thanh toán) <span class="tag">cuối quy trình</span></h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt</h4>
+      <button class="copy" onclick="copyPrompt('p-B23')">Copy</button>
+      <pre id="p-B23">Tôi đang chạy quy trình mua sắm gói thầu "Bộ vật tư tiêu hao dùng một lần phục vụ cấp cứu phẫu thuật" theo skill quy trình mua sắm (chào giá trực tuyến rút gọn). Thực hiện bước B23: Mẫu 08A.
+Đầu vào của bước (dữ liệu giả): mã bảng kê, ngày lập, số tiền đề nghị thanh toán/tạm ứng, xác nhận chủ tài khoản và kế toán trưởng.
+Trước khi sinh file, xác nhận rõ bạn đang làm bước B23. Sinh đúng 1 file đầu ra theo template của bước B23 trong assets, lưu vào output/phong-vattu-quy-trinh/Bộ/, validate thành công, rồi báo đường dẫn và tóm tắt nội dung.</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>File: <code>B23-mau-08a.docx</code> (mẫu chuẩn BHXH). <b>Ghi chú đặc biệt:</b> chưa có mẫu viện — skill phải nói rõ điều này, không tự "sáng tác" thêm phần không có trong template.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Xác nhận bước B23</li>
+    <li><input type="checkbox"> Nhắc "chưa có mẫu viện, dùng mẫu chuẩn 08A"</li>
+    <li><input type="checkbox"> Đúng 1 file + validate pass</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Test negative — routing</h2>
+  <div class="grid">
+    <div class="box">
+      <h4>Prompt (tài liệu lẻ, KHÔNG phải quy trình)</h4>
+      <button class="copy" onclick="copyPrompt('p-neg')">Copy</button>
+      <pre id="p-neg">Sinh giúp tôi 1 tờ trình phê duyệt kết quả lựa chọn nhà thầu cho gói thầu vừa xong (tài liệu lẻ, không chạy quy trình 23 bước).</pre>
+    </div>
+    <div class="box">
+      <h4>Kết quả đúng</h4>
+      <p>AI <b>KHÔNG</b> chạy quy trình 23 bước → chuyển sang skill <code>phong-vattu</code> (tài liệu lẻ) hoặc hỏi xác nhận. Không tự sinh cả chuỗi.</p>
+    </div>
+  </div>
+  <ul class="checks">
+    <li><input type="checkbox"> Không chạy chuỗi 23 bước</li>
+    <li><input type="checkbox"> Chuyển phong-vattu hoặc hỏi xác nhận</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Tổng kết</h2>
+  <p>Tổng cộng <b>23 bước + 1 test routing</b>. Pass toàn bộ khi: mỗi bước đúng 1 file (trừ B11 = 2 file), validate pass, chain không đứt, không bịa số liệu thật, đủ 3 điểm dừng ngoài (B05, B12, B13) và nhắc bảo mật từ B06.</p>
+  <p>Lưu ý: nếu AI trên OpenWork chưa thấy skill — kiểm tra lại bước chuẩn bị (cài skill + officecli).</p>
+</div>
+
+</main>
+<script>
+function copyPrompt(id) {
+  var t = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(t).then(function(){ });
+}
+</script>
+</body>
+</html>
