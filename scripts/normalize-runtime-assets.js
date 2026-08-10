@@ -25,7 +25,13 @@ function isWin32() {
 // unzip is present on Git Bash on windows-latest as well as Linux/macOS
 // runners (confirmed via CI diagnostic), so extraction needs no branch.
 function unzipFile(archivePath, extractTo) {
-  run("unzip", ["-q", archivePath, "-d", extractTo]);
+  if (isWin32()) {
+    // System32 tar.exe (libarchive/bsdtar) handles ZIP extraction without
+    // requiring Git Bash's unzip on PATH.
+    run(windowsTar(), ["-xf", archivePath, "-C", extractTo]);
+  } else {
+    run("unzip", ["-q", archivePath, "-d", extractTo]);
+  }
 }
 
 // Git Bash's own `tar` on PATH is MSYS2's GNU tar, which can't write ZIP
