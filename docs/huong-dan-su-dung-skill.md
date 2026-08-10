@@ -184,6 +184,7 @@ Hỏi quy định, thuật ngữ, so sánh văn bản pháp luật — **luôn k
 ### Tìm kiếm thông tin
 
 - "Tìm giúp tôi trong các file đã đính kèm phần nói về thời hạn nghiệm thu"
+- "Đọc nội dung file `.doc` cũ (định dạng Word 97-2003) giúp tôi — file không mở được bằng Word mới nhưng AI đọc được trực tiếp"
 - "Trong đống công văn này, cái nào liên quan đến gói thầu vật tư tháng 6"
 - "Trong hợp đồng tôi đính kèm, điều khoản phạt chậm giao hàng nằm ở điều mấy, nội dung cụ thể là gì"
 - "Tìm trong biên bản họp HĐKH này xem Hội đồng đã thống nhất tiêu chí kỹ thuật nào cho gói băng gạc"
@@ -226,3 +227,4 @@ Ghi chú nội bộ, email, dàn ý trình bày, bản nháp chưa cần đúng 
 | Máy chỉ thấy skill của phòng mình, không thấy skill phòng khác | **Đúng thiết kế.** Mỗi máy được IT cài đúng skill của phòng đó. Cần dùng skill phòng khác (ví dụ chuyển công tác) → báo IT cài lại. |
 | Không thấy skill nào của phòng mình | Báo IT — máy có thể chưa được cài skill phòng (bước chọn phòng khi cài đặt). |
 | PowerShell chặn `setup.ps1` ("not digitally signed" / "cannot be loaded") | Chạy `powershell -ExecutionPolicy Bypass -File .\setup.ps1 -CheckOnly` — script tự gỡ chặn, lần sau chạy trực tiếp được. Nguyên nhân: ExecutionPolicy mặc định = Restricted hoặc file từ OneDrive bị gắn Zone-Identifier. |
+| AI báo "cần Word" khi đọc file `.doc` cũ | Chạy lại `setup.ps1` — nó tự cài MS Word (chỉ riêng Word, không cài cả bộ Office) qua Office Deployment Tool. Cài xong đăng nhập Microsoft 365 để kích hoạt nếu được yêu cầu. |

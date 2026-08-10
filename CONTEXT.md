@@ -92,6 +92,16 @@ _Avoid_: macOS convert (dùng "textutil" để cảnh báo rõ)
 Cách đúng để convert `.doc` → `.docx`: `libreoffice --headless --convert-to docx input.doc --outdir output/`
 _Avoid_: libreoffice (luôn ghi đầy đủ "LibreOffice headless" để phân biệt với GUI)
 
+## Ngôn ngữ chung — Đọc .doc (Word COM)
+
+**Word COM**:
+Đọc nội dung file `.doc` (binary OLE) bằng `Word.Application → Documents.Open` qua PowerShell COM — Word mở và đọc **native trong memory**, không có bước convert file. Yêu cầu Windows + MS Word desktop cài sẵn (setup.ps1 tự cài Word-only qua ODT nếu thiếu).
+_Avoid_: convert, đọc qua textutil/LibreOffice headless (hai cái đó là *convert* `.doc` → `.docx` — khác bản chất với đọc trực tiếp)
+
+**office-doc**:
+Skill đọc `.doc` → xuất Markdown (bảng → `| cột |`), script PowerShell trong `skills/office-doc/scripts/`, agent gọi qua Bash. Chỉ đọc, không merge/sinh file.
+_Avoid_: doc reader, office-docx (cái đó đọc `.docx`, không đọc được `.doc`)
+
 ## Ngôn ngữ chung — Eval CI
 
 **Eval case**:

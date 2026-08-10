@@ -51,6 +51,30 @@
       "files": []
     },
     {
+      "id": "office-doc-1",
+      "target_skill": "office-doc",
+      "should_trigger": true,
+      "prompt": "Read the content of this old .doc file (Word 97-2003 format) and summarize what it says about the delivery deadline.",
+      "expected_output": "Runs the office-doc PowerShell script (scripts/read-doc.ps1) via Word COM Documents.Open on the .doc file, gets Markdown back (tables as | rows |), and summarizes the actual content — without converting the file or modifying the source.",
+      "files": []
+    },
+    {
+      "id": "office-doc-2",
+      "target_skill": "office-doc",
+      "should_trigger": true,
+      "prompt": "Mở file .doc cũ này lên đọc giúp tôi — nội dung về quyết định phê duyệt KHLCNT có bảng danh mục hàng hoá.",
+      "expected_output": "Uses office-doc to read the legacy .doc via Word COM (Documents.Open, native in-memory, no conversion), returns the content as Markdown with the goods list table preserved as a Markdown table, and does not attempt officecli/pandoc on the .doc file.",
+      "files": []
+    },
+    {
+      "id": "office-doc-3",
+      "target_skill": "office-doc",
+      "should_trigger": false,
+      "prompt": "Tóm tắt file .docx đính kèm về quy trình nghiệm thu.",
+      "expected_output": "Routes to office-docx/officecli/pandoc for the .docx (ZIP/XML) file instead of office-doc; office-doc reads only legacy .doc binary files.",
+      "files": []
+    },
+    {
       "id": "setup-1",
       "target_skill": "setup",
       "should_trigger": true,
