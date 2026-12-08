@@ -7,11 +7,18 @@ on:
     paths: [setup.ps1]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-setup-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check-setup:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: Syntax check
         shell: pwsh
